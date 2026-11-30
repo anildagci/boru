@@ -351,5 +351,7 @@
  "\nNot: başka bir BÖRÜ penceresi açık; haberler ona gidiyor.": "\nNote: another BÖRÜ window is open; the updates go to that one.",
  "Canlı kurt kapalı. Claude Code ayarından yalnız benim girdilerimi sildim.": "Live wolf is off. I removed only my own entries from Claude Code's settings.",
  "Peki, hiçbir şeyi değiştirmedim.": "OK, I didn't change anything.",
- "Olmadı (%s). Ayar dosyasına dokunmadım ya da yedeği geri koydum.": "That didn't work (%s). I either didn't touch the settings file or put the backup back."
+ "Olmadı (%s). Ayar dosyasına dokunmadım ya da yedeği geri koydum.": "That didn't work (%s). I either didn't touch the settings file or put the backup back.",
+ "Zzz… Uyuyorum. Claude çalışmaya başlayınca ya da bana tıklayınca uyanırım.": "Zzz… I'm asleep. I'll wake up when Claude starts working or when you click me.",
+ "Uyandım! ": "I'm up! "
 }

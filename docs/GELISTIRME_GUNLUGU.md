@@ -33,10 +33,10 @@ Proje sahibi kod bilmiyor: her kayıt kısa ve sade Türkçe olmalı.
 Sıra proje sahibiyle 24 Kasım 2026'da onaylandı (Blender/Godot/Unity eklentileri ve 3B karşılaştırması aynı gün eklendi). Yukarıdan aşağı ilerle; bir madde Windows ya da proje sahibi
 beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda söyle.
 
-1. **Windows sınaması (proje sahibiyle):** canlı kurdu Claude masaüstü *Code* sekmesinde ve terminalde dene; sonuçları
-   docs/KANCA_ARASTIRMASI.md'ye işle. Proje sahibi kod bilmiyor: adımları tek tek, kopyala-yapıştır olarak ver.
+1. **Windows sınaması:** proje sahibi "şimdi deneyelim" dediğinde yapılır. Bekleme, sorma, hatırlatma; geliştirmeye devam et.
+   Yapılınca adımları tek tek, kopyala-yapıştır olarak ver; sonuçları docs/KANCA_ARASTIRMASI.md'ye işle.
 2. **0.7 sürümü: kurt daha canlı.**
-   - Uyku ve uyanma: uzun süre iş yokken ya da uzun bir komut sürerken kurt kıvrılıp uyur, iş bitince uyanır. Yeni
+   - ✅ Uyku ve uyanma (30 Kasım): uzun süre iş yokken ya da uzun bir komut sürerken kurt kıvrılıp uyur, iş bitince uyanır. Yeni
      "uyuyor" karesi gerekir; maskot setinde olmayan kare için yedek kare kullan (eski maskotlar bozulmasın).
    - Sesler: riskli komutta kısa havlama, iş bitince küçük sevinç sesi, uzun iş bitince uluma. Varsayılan kısık, menüden
      tamamen kapatılabilir; yalnız önemli anlarda. Yalnız serbest lisanslı (CC0) ya da stüdyonun kendi kaydı; kaynak ve
@@ -86,3 +86,11 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
 - GitHub depo açıklaması ve HF kartı proje sahibinin elle değiştirmesine bırakıldı (araç izni yok).
 - Proje sahibinden gelen iki fikir listesi değerlendirildi; birleşik sıra onaylandı (yukarıda "Sıradakiler").
 - Yeni yön: kurt yalnız yapay zekâya değil, kullanıcının Blender/Godot/Unity işine de tepki verecek (kitleyi Claude Code dışına genişletir). Sıraya 4, 10 ve 11. madde olarak eklendi.
+
+### 30 Kasım 2026: uyku ve uyanma
+- Zamanlanmış oturum işi yaptı ama GitHub'a gönderemedi (otomatik açılan oturumun depoya yazma izni yoktu); iş kayboldu.
+  Ana oturumda yeniden yapıldı. Zamanlanmış görev artık yazma izni olan ana oturumda çalışıyor.
+- Kurt 5 dakika (BORU_UYKU_SN) hiçbir haber almazsa uyur: gözler kapalı, yavaş nefes, yükselen "z"ler. Maskot setinde
+  isteğe bağlı "uyuyor.png" varsa o, yoksa "kirp" karesi. Claude'dan haber, soru ya da tıklama uyandırır; haberle uyanınca
+  "Uyandım!" der. Uyandıran tıklama paneli açmaz.
+- Linux'ta sanal ekranda hazır maskot ve çizim kurtla görüldü. Windows'ta denenmedi.

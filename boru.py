@@ -324,7 +324,8 @@ def komut_satiri(argv):
 
 
 # ---------------------------------------------------------------------------------------------- pencere
-MASKOT_HALLER = ("bos", "kirp", "calisiyor", "sevincli", "endiseli", "soruyor")
+MASKOT_HALLER = ("bos", "kirp", "calisiyor", "sevincli", "endiseli", "soruyor", "uyuyor")   # "uyuyor" isteğe bağlı: yoksa "kirp" kullanılır
+UYKU_SN = float(os.environ.get("BORU_UYKU_SN") or 300)          # bu kadar saniye hiçbir haber gelmezse kurt uyur
 
 
 # Maskot setleri iki yerde durur:
@@ -384,7 +385,7 @@ def pencere(shot=None, mcp=None, sinama=None):
     kok.geometry("%dx%d+%d+%d" % (W, H, kok.winfo_screenwidth() - W - 40, kok.winfo_screenheight() - H - 80))
     cv = tk.Canvas(kok, width=W, height=H, bg=SAYDAM, highlightthickness=0); cv.pack()
     S = {"mod": "bos", "metin": _("Selam, ben BÖRÜ.\nYapay zekâyla çalışırken yanındayım. Claude Code'u izlememi istersen bana sağ tıkla > Canlı kurt.\n(3B paketi için bana tıkla: panel açılır.)"),
-         "t0": time.time(), "kirp": 0.0, "mesgul": False, "panel": None, "gunluk": None, "dug": [], "soru": None}
+         "t0": time.time(), "son_olay": time.time(), "kirp": 0.0, "mesgul": False, "panel": None, "gunluk": None, "dug": [], "soru": None}
     if mcp:
         S["metin"] = (_("Selam, ben BÖRÜ. Yapay zekâ modeline bağlandım.\nO çalışırken ne yaptığını burada söylerim. "
                       "Teslim gibi kalıcı bir iş olursa sana burada sorarım; sen 'Evet' demeden yapmam."))
@@ -400,12 +401,26 @@ def pencere(shot=None, mcp=None, sinama=None):
         ad = _("Çizim kurt") if kimlik == "cizim" else next((m[1] for m in maskotlar() if m[0] == kimlik), kimlik)
         S["metin"] = _("Maskot: %s. Sağ tık > Maskot ile istediğin zaman değiştirebilirsin.") % ad; S["mod"] = "bos"
 
+    def uyuyor_mu():
+        return not S["soru"] and S["mod"] == "bos" and time.time() - S["son_olay"] > UYKU_SN
+
+    def uyandir():
+        """Uyuyorsa uyandırır; uyuyor idiyse True döner."""
+        uyuyordu = uyuyor_mu(); S["son_olay"] = time.time(); return uyuyordu
+
+    def zzz(x, y, t):
+        for i in range(3):                                             # yükselip kaybolan üç "z"
+            f = ((t * 0.35) + i / 3.0) % 1.0
+            cv.create_text(x + 18 * i + 10 * f, y - 70 * f, text="z", font=("Segoe UI", int(12 + 8 * i), "bold"),
+                           fill="#5b6478" if f < 0.8 else "#a7aebd")
+
     def ciz():
-        t = time.time() - S["t0"]; mod = S["mod"]; cv.delete("all")
+        t = time.time() - S["t0"]; mod = S["mod"]; cv.delete("all"); uyku = uyuyor_mu()
         KOYU, ORTA, ACIK, GOZ = "#2c313c", "#3d4452", "#d9dde6", "#7fd8ff"
         # konuşma balonu (soru varsa: soru ve altında düğmeler; soru metni kısaltılmaz)
         soru = S["soru"]
-        metin = soru["metin"] if soru else (S["metin"] if len(S["metin"]) < 420 else S["metin"][:417] + "...")
+        metin = soru["metin"] if soru else (_("Zzz… Uyuyorum. Claude çalışmaya başlayınca ya da bana tıklayınca uyanırım.") if uyku
+                                             else (S["metin"] if len(S["metin"]) < 420 else S["metin"][:417] + "..."))
         yazi = cv.create_text(22, 18, text=metin, anchor="nw", width=W - 44, font=("Segoe UI", 9, "bold" if soru else "normal"), fill="#1c1f26")
         x0, y0, x1, y1 = cv.bbox(yazi); y1 = max(y1, 60)
         if soru:
@@ -426,11 +441,19 @@ def pencere(shot=None, mcp=None, sinama=None):
         if KARE:                                                       # çizilmiş maskot kareleri varsa onlar oynar
             if t - S["kirp"] > 3.6:
                 S["kirp"] = t
-            ad = "soruyor" if soru else ("kirp" if mod == "bos" and (t - S["kirp"]) < 0.14 else mod)
+            if uyku:
+                ad = "uyuyor" if "uyuyor" in KARE else "kirp"
+            else:
+                ad = "soruyor" if soru else ("kirp" if mod == "bos" and (t - S["kirp"]) < 0.14 else mod)
             img = KARE.get(ad) or KARE.get("bos")
             ky = min(H - 4, max(by + 10, y1 + 34 + img.height()))      # başı balonun altında kalsın
-            sallan = int(round(math.sin(t * (6.0 if mod == "calisiyor" else 1.6)) * (2 if mod == "calisiyor" else 1.5)))
+            if uyku:
+                sallan = int(round(math.sin(t * 0.9) * 2))             # derin, yavaş nefes
+            else:
+                sallan = int(round(math.sin(t * (6.0 if mod == "calisiyor" else 1.6)) * (2 if mod == "calisiyor" else 1.5)))
             cv.create_image(bx, ky + sallan, image=img, anchor="s")
+            if uyku:
+                zzz(bx + 60, ky - img.height() + 40, t)
             return
         # kuyruk
         r = math.radians(-58 + kuy); tx, ty = bx + 52 + 70 * math.cos(r), by - 40 + 70 * math.sin(r)
@@ -460,7 +483,7 @@ def pencere(shot=None, mcp=None, sinama=None):
         # gözler
         if t - S["kirp"] > 3.6:
             S["kirp"] = t
-        kirpiyor = (t - S["kirp"]) < 0.14
+        kirpiyor = uyku or (t - S["kirp"]) < 0.14
         bak = math.sin(t * 2.4) * 4 if mod == "calisiyor" else 0
         for s_ in (-1, 1):
             ex, ey = bx + s_ * 30, hy + 12
@@ -476,6 +499,8 @@ def pencere(shot=None, mcp=None, sinama=None):
                 cv.create_line(ex - s_ * 14, ey - 20, ex + s_ * 10, ey - 14, fill="#15181e", width=3)
             elif mod == "calisiyor":
                 cv.create_line(ex - s_ * 14, ey - 14, ex + s_ * 10, ey - 19, fill="#15181e", width=3)
+        if uyku:
+            zzz(bx + 70, hy - 20, t)
 
     def gunluge(metin):
         g = S["gunluk"]
@@ -487,7 +512,7 @@ def pencere(shot=None, mcp=None, sinama=None):
             while True:
                 tur, metin = kuyruk.get_nowait()
                 if tur == "sor":                                       # MCP: kullanıcıya soru (metin = soru sözlüğü)
-                    S["soru"] = metin; S["mod"] = "bos"; kok.deiconify(); kok.lift(); kok.attributes("-topmost", True)
+                    uyandir(); S["soru"] = metin; S["mod"] = "bos"; kok.deiconify(); kok.lift(); kok.attributes("-topmost", True)
                     try:
                         kok.bell()
                     except Exception:
@@ -500,9 +525,12 @@ def pencere(shot=None, mcp=None, sinama=None):
                 elif tur == "kapat":
                     kok.destroy(); return
                 elif tur == "mod":
+                    if metin != "bos":                                 # "sakinleş" haberi kurdu uyandırmaz
+                        S["uyandi"] = uyandir() or S.get("uyandi")
                     S["mod"] = metin
                 elif tur == "kurt":
-                    S["metin"] = metin; gunluge(_("\n[BÖRÜ] ") + metin + "\n")
+                    uyandi = uyandir() or S.pop("uyandi", False)
+                    S["metin"] = (_("Uyandım! ") + metin) if uyandi else metin; gunluge(_("\n[BÖRÜ] ") + metin + "\n")
                 elif tur == "bitti":
                     S["mesgul"] = False
                     for b in S["dug"]:
@@ -516,7 +544,7 @@ def pencere(shot=None, mcp=None, sinama=None):
                 else:
                     gunluge(metin)
         except queue.Empty:
-            pass
+            S.pop("uyandi", None)                                       # yalnız aynı turdaki habere "Uyandım!" eklenir
         ciz(); kok.after(70, tik)
 
     def baslat(ad, fn, *args):
@@ -700,7 +728,8 @@ def pencere(shot=None, mcp=None, sinama=None):
         kok.after(int(float(bekle or 1) * 1000), bas)
 
     surukle = {}
-    cv.bind("<ButtonPress-1>", lambda e: surukle.update(x=e.x_root, y=e.y_root, wx=kok.winfo_x(), wy=kok.winfo_y(), oynadi=False, dugme=dug_tik(e)))
+    cv.bind("<ButtonPress-1>", lambda e: surukle.update(x=e.x_root, y=e.y_root, wx=kok.winfo_x(), wy=kok.winfo_y(), oynadi=False,
+                                                        uyandi=uyandir(), dugme=dug_tik(e)))
 
     def tasi(e):
         dx, dy = e.x_root - surukle["x"], e.y_root - surukle["y"]
@@ -708,7 +737,7 @@ def pencere(shot=None, mcp=None, sinama=None):
             surukle["oynadi"] = True; kok.geometry("+%d+%d" % (surukle["wx"] + dx, surukle["wy"] + dy))
     cv.bind("<B1-Motion>", tasi)
     # MCP kipinde panel açılmaz: iş modelden gelir, elle başlatılan bir adım onunla çakışırdı. Çıkış da yok: bağlantıyı istemci kapatır.
-    cv.bind("<ButtonRelease-1>", lambda e: None if (surukle.get("oynadi") or surukle.get("dugme") or mcp) else panel_ac())
+    cv.bind("<ButtonRelease-1>", lambda e: None if (surukle.get("oynadi") or surukle.get("dugme") or surukle.get("uyandi") or mcp) else panel_ac())
     menu = tk.Menu(kok, tearoff=0)
     if not mcp:
         menu.add_command(label=_("Bağlantılar (Claude Code / Codex)"), command=lambda: baglanti_kontrol(zorla=True))
