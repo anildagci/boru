@@ -31,15 +31,19 @@ Right-click the wolf > **Live wolf (Claude Code)…** > **Turn on**, then restar
 
 | What Claude does | What the wolf does |
 |---|---|
-| Starts on a request | Gets to work: "I'm watching too." |
+| Starts on a request | Gets to work: "I'm on watch." |
 | Edits or writes a file | Stays busy, names the file |
-| Runs a risky command (delete, `git reset --hard`, force push…) | Gets worried: "Careful: Claude is deleting files." |
+| Runs a risky command (delete, `git reset --hard`, force push…) | Gets worried and gives a short warning sound: "Whoa, boss! Claude is deleting files." |
 | Is waiting for you | Calls you |
-| Finishes the step | Cheers |
+| Finishes the step | Cheers; howls at the end of a job that took more than 2 minutes |
+| Nothing happens for a long time | Curls up and sleeps; wakes on the next event or a click |
 
 Updates stay on your computer (`127.0.0.1`); if BÖRÜ is closed, Claude Code just carries on. BÖRÜ adds only its own
 entries to Claude Code's settings file (`~/.claude/settings.json`), after a backup, and removes only those when you turn
 it off from the same menu.
+
+Sounds are quiet and only play at important moments; right-click > **Sounds** turns them off completely. They are
+free (CC0) sounds BÖRÜ generates itself ([sesler/LISANS.md](sesler/LISANS.md)).
 
 ### Watchdog and approval
 Before every BÖRÜ tool call it compares the working folder with its last snapshot. Changed source files, deleted
@@ -169,7 +173,7 @@ model development has stopped. These 90 days are shared with one of the studio's
 **Month 1: bring the wolf to life**
 - ✅ Live wolf, first version (watch only, Claude Code). In the source; ships with 0.7.
 - Real testing on Windows: the Claude desktop *Code* tab, the terminal, long waits, behaviour while BÖRÜ is closed.
-- More reactions: sleeping when nothing happens, celebrating a streak of successful steps, impatience on long jobs.
+- ✅ More reactions: sleeping when nothing happens, sounds (warning, cheer, a howl after long jobs), a warmer voice.
 - Release 0.7 and the first short video: "My wolf watches Claude while it works."
 
 **Month 2: let the wolf protect (and come to Blender)**

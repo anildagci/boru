@@ -408,6 +408,23 @@ def pencere(shot=None, mcp=None, sinama=None):
         """Uyuyorsa uyandırır; uyuyor idiyse True döner."""
         uyuyordu = uyuyor_mu(); S["son_olay"] = time.time(); return uyuyordu
 
+    def sesi_cal(ad):
+        """Kısık, kısa ses; menüden kapatılabilir. Yalnız Windows'ta çalar; art arda sesleri 3 sn arayla sınırlar."""
+        if a.get("ses") is False or time.time() - S.get("son_ses", 0) < 3:
+            return
+        S["son_ses"] = time.time(); p = os.path.join(BASE, "sesler", ad + ".wav")
+        try:
+            import winsound
+            winsound.PlaySound(p, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        except Exception:
+            pass
+
+    def ses_degistir():
+        a["ses"] = bool(ses_acik.get()); ayar_yaz(a)
+        S["metin"] = _("Sesler açık (kısık). Sağ tık > Sesler ile kapatabilirsin.") if a["ses"] else _("Sesler kapalı. Sessizce nöbet tutarım.")
+        if a["ses"]:
+            sesi_cal("sevinc")
+
     def zzz(x, y, t):
         for i in range(3):                                             # yükselip kaybolan üç "z"
             f = ((t * 0.35) + i / 3.0) % 1.0
@@ -522,6 +539,8 @@ def pencere(shot=None, mcp=None, sinama=None):
                 elif tur == "sor_iptal":
                     if S["soru"] is metin:
                         S["soru"] = None; S["metin"] = _("Soruya yanıt gelmedi; 'hayır' saydım ve modele söyledim."); S["mod"] = "endiseli"
+                elif tur == "ses":
+                    sesi_cal(metin)
                 elif tur == "kapat":
                     kok.destroy(); return
                 elif tur == "mod":
@@ -738,10 +757,12 @@ def pencere(shot=None, mcp=None, sinama=None):
     cv.bind("<B1-Motion>", tasi)
     # MCP kipinde panel açılmaz: iş modelden gelir, elle başlatılan bir adım onunla çakışırdı. Çıkış da yok: bağlantıyı istemci kapatır.
     cv.bind("<ButtonRelease-1>", lambda e: None if (surukle.get("oynadi") or surukle.get("dugme") or surukle.get("uyandi") or mcp) else panel_ac())
+    ses_acik = tk.BooleanVar(value=a.get("ses") is not False)
     menu = tk.Menu(kok, tearoff=0)
     if not mcp:
         menu.add_command(label=_("Bağlantılar (Claude Code / Codex)"), command=lambda: baglanti_kontrol(zorla=True))
         menu.add_command(label=_("Canlı kurt (Claude Code)…"), command=canli_kurt)
+        menu.add_checkbutton(label=_("Sesler"), variable=ses_acik, command=ses_degistir)
         menu.add_command(label=_("Paneli aç"), command=panel_ac); menu.add_separator(); menu.add_command(label=_("Çıkış"), command=kok.destroy)
     else:
         menu.add_command(label=_("Küçült"), command=kok.iconify)

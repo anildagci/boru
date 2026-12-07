@@ -30,15 +30,19 @@ sekmesinde) yeniden başlat. Artık:
 
 | Claude ne yapıyor | Kurt ne yapıyor |
 |---|---|
-| Bir istekle işe koyuldu | Çalışmaya başlar: "Ben de izliyorum." |
+| Bir istekle işe koyuldu | Çalışmaya başlar: "Ben de nöbetteyim." |
 | Dosya düzenliyor ya da yazıyor | Çalışır, dosyanın adını söyler |
-| Riskli bir komut çalıştırıyor (silme, `git reset --hard`, zorla gönderme…) | Endişelenir: "Dikkat: Claude dosya siliyor." |
+| Riskli bir komut çalıştırıyor (silme, `git reset --hard`, zorla gönderme…) | Endişelenir, kısa bir uyarı sesi çıkarır: "Hop, patron! Claude dosya siliyor." |
 | Senden bir şey bekliyor | Seni çağırır |
-| Bu adımı bitirdi | Sevinir |
+| Bu adımı bitirdi | Sevinir; 2 dakikadan uzun süren bir işin sonunda ulur |
+| Uzun süre hiçbir şey olmuyor | Kıvrılıp uyur; ilk haberde ya da tıklayınca uyanır |
 
 Haberler yalnız bu bilgisayarda kalır (`127.0.0.1`); BÖRÜ kapalıysa Claude Code işine normal devam eder. BÖRÜ, Claude
 Code'un ayar dosyasına (`~/.claude/settings.json`) yalnız kendi girdilerini ekler ve önce yedek alır; aynı menüden kapatınca
 yalnız onları siler.
+
+Sesler kısıktır ve yalnız önemli anlarda çalar; sağ tık > **Sesler** ile tamamen kapatılır. Ses dosyaları
+BÖRÜ'nün kendi ürettiği serbest (CC0) seslerdir ([sesler/LISANS.md](sesler/LISANS.md)).
 
 ### Bekçi ve onay
 Her BÖRÜ aracı çağrısından önce çalışma klasörünü son anıyla karşılaştırır. Değişen kaynak, silinen deneme, üstüne
@@ -110,7 +114,7 @@ Yerel model geliştirmesi durduruldu. Bu 90 gün stüdyonun bir oyun projesiyle 
 **1. ay: kurt canlansın**
 - ✅ Canlı kurt, ilk sürüm (yalnız izler, Claude Code). Kaynak kodda; 0.7 ile yükleyiciye girer.
 - Windows'ta gerçek sınama: Claude masaüstü *Code* sekmesi, terminal, uzun bekleme, BÖRÜ kapalıyken davranış.
-- Kurtta daha çok tepki: uzun süre iş yokken uyuma, art arda başarılı adımlarda sevinç, uzun işlerde sabırsızlık.
+- ✅ Kurtta daha çok tepki: uzun süre iş yokken uyuma, sesler (uyarı, sevinç, uzun iş sonunda uluma), daha sıcak konuşma.
 - 0.7 sürümü ve ilk kısa video: "Claude çalışırken kurdum onu izliyor."
 
 **2. ay: kurt korusun (ve Blender'a gelsin)**

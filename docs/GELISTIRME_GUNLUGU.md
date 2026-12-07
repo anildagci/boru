@@ -38,10 +38,10 @@ beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda 
 2. **0.7 sürümü: kurt daha canlı.**
    - ✅ Uyku ve uyanma (30 Kasım): uzun süre iş yokken ya da uzun bir komut sürerken kurt kıvrılıp uyur, iş bitince uyanır. Yeni
      "uyuyor" karesi gerekir; maskot setinde olmayan kare için yedek kare kullan (eski maskotlar bozulmasın).
-   - Sesler: riskli komutta kısa havlama, iş bitince küçük sevinç sesi, uzun iş bitince uluma. Varsayılan kısık, menüden
+   - ✅ Sesler (7 Aralık): riskli komutta kısa havlama, iş bitince küçük sevinç sesi, uzun iş bitince uluma. Varsayılan kısık, menüden
      tamamen kapatılabilir; yalnız önemli anlarda. Yalnız serbest lisanslı (CC0) ya da stüdyonun kendi kaydı; kaynak ve
      lisans bir dosyada yazılı. Windows'ta `winsound` (ek kütüphane yok).
-   - Daha sıcak konuşma dili: uyarının ciddiyeti korunarak kişilikli metinler (ör. "Emin misin patron?"). TR ve EN.
+   - ✅ Daha sıcak konuşma dili (7 Aralık): uyarının ciddiyeti korunarak kişilikli metinler (ör. "Emin misin patron?"). TR ve EN.
    - Sürüm numaraları (`boru.py` SURUM, `surum_bilgisi.txt`, `kurulum/boru.iss`), sürüm notu; etiket için proje sahibine sor.
 3. **README için hareketli GIF:** kurdun kendi çizimiyle (xvfb + `--shot` kareleri ya da doğrudan çizim) düzenleme →
    silme uyarısı → sevinç akışı. 0.7 ile birlikte.
@@ -94,3 +94,20 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
   isteğe bağlı "uyuyor.png" varsa o, yoksa "kirp" karesi. Claude'dan haber, soru ya da tıklama uyandırır; haberle uyanınca
   "Uyandım!" der. Uyandıran tıklama paneli açmaz.
 - Linux'ta sanal ekranda hazır maskot ve çizim kurtla görüldü. Windows'ta denenmedi.
+
+### 7 Aralık 2026: sesler, sıcak dil ve araştırma
+- Üç kısa ses (`sesler/`, BÖRÜ'nün kendi ürettiği, CC0; üretici `sesler/uret.py`): riskli komutta uyarı, iş bitince sevinç,
+  2 dakikadan uzun iş bitince uluma. Kısık, en az 3 sn arayla, sağ tık > Sesler ile kapanır. Yalnız Windows'ta çalar (`winsound`).
+- Kurdun metinleri daha sıcak: "Hop, patron! Claude dosya siliyor. Gözünü dört aç.", "İş bitti, patron!" (TR ve EN).
+- Sınamalar güncellendi ve geçti; Linux'ta sanal ekranda açıldı. Sesler Windows'ta denenmedi (Linux'ta ses yok).
+- 0.7'de kalan tek iş: sürüm numaraları ve sürüm notu; etiket için proje sahibine sorulacak.
+
+#### Araştırma (ISO hafta 50)
+- **Rakipler çıktı:** Claude Code için masaüstü evcil hayvanları var: Claudlet, ClaudePet (macOS), Woofy (havlayan Shiba),
+  birkaç "claude-pet" deposu. Çoğu yalnız "Claude çalışıyor/bitti" gösterir. BÖRÜ'nün farkı tatlılık olamaz; **koruma**
+  (kara kutu, geri getir, işlemden önce sor), **oyun geliştirme/Blender odağı**, Türkçe ve stüdyo karakteri olmalı.
+- **Gerçek olaylar** koruma ihtiyacını gösteriyor: yapay zekâ ajanlarının proje klasörünü ya da diski silmesi (Claude Code
+  ile on binlerce dosyanın silinmesi, bir Unity projesinde 100 GB kayıp, bir sürücünün tamamen silinmesi haberleri).
+  Oyun projelerinde ikili dosyalar (sahne, `.blend`, `.uasset`) git'le kolay geri alınamıyor.
+- **Öneri (sıra değişmedi, proje sahibine soruldu):** 5. madde "Kara kutu"yu 3-4'ün önüne almak. Rakiplerden ayıran en
+  güçlü özellik ve video içeriği olarak en çarpıcısı ("BÖRÜ, geri getir!").

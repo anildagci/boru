@@ -34,7 +34,7 @@ for k in guvenli:
 
 print("2. Olay yorumlama")
 m, t, _k = kanca.yorumla({"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": "rm -rf Assets"}})
-bekle(m == "endiseli" and "Dikkat" in t, "riskli komutta kurt endişeli")
+bekle(m == "endiseli" and "Hop" in t, "riskli komutta kurt endişeli")
 m, t, _k = kanca.yorumla({"hook_event_name": "PreToolUse", "tool_name": "Edit", "tool_input": {"file_path": "C:\\oyun\\player.gd"}})
 bekle(m == "calisiyor" and "player.gd" in t, "düzenlemede dosya adı")
 m, t, _k = kanca.yorumla({"hook_event_name": "Stop"})
@@ -50,8 +50,26 @@ istek = urllib.request.Request(kanca._url(), data=json.dumps({"hook_event_name":
                                "tool_input": {"command": "git push --force"}}).encode(), headers={"Content-Type": "application/json"})
 yanit = urllib.request.urlopen(istek, timeout=5)
 bekle(yanit.status == 200 and json.loads(yanit.read()) == {}, "yanıt boş: hiçbir karar dönmüyor")
-gelen = [q.get(timeout=2), q.get(timeout=2)]
+gelen = [q.get(timeout=2), q.get(timeout=2), q.get(timeout=2)]
 bekle(("mod", "endiseli") in gelen and any(t == "kurt" and "üstüne yazıyor" in m for t, m in gelen), "kurda haber gitti")
+bekle(("ses", "uyari") in gelen, "riskli komutta uyarı sesi")
+def gonder(olay):
+    urllib.request.urlopen(urllib.request.Request(kanca._url(), data=json.dumps(olay).encode(),
+                           headers={"Content-Type": "application/json"}), timeout=5).read()
+    out = []
+    while True:
+        try:
+            out.append(q.get(timeout=0.5))
+        except queue.Empty:
+            return out
+gonder({"hook_event_name": "UserPromptSubmit"})
+bekle(("ses", "sevinc") in gonder({"hook_event_name": "Stop"}), "kısa iş bitince sevinç sesi")
+gonder({"hook_event_name": "UserPromptSubmit"}); kanca_eski = kanca.UZUN_IS_SN; kanca.UZUN_IS_SN = 0
+bekle(("ses", "uluma") in gonder({"hook_event_name": "Stop"}), "uzun iş bitince uluma")
+kanca.UZUN_IS_SN = kanca_eski
+bekle(not any(t == "ses" for t, _m in gonder({"hook_event_name": "PreToolUse", "tool_name": "Edit", "tool_input": {"file_path": "a.gd"}})), "sıradan işte ses yok")
+for ad in ("uyari", "sevinc", "uluma"):
+    bekle(os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(kanca.__file__)), "sesler", ad + ".wav")), "ses dosyası var: " + ad)
 gunluk = os.path.join(os.environ["BORU_VERI"], "kanca_gunlugu.jsonl")
 bekle(os.path.isfile(gunluk) and json.loads(open(gunluk, encoding="utf-8").readline())["arac"] == "Bash", "günlüğe yazıldı")
 sunucu.shutdown()

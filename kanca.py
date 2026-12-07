@@ -9,6 +9,7 @@ import os, re, json, time, threading, shutil
 PORT = int(os.environ.get("BORU_KANCA_PORT") or 47391)
 YOL = "/kanca"
 OLAYLAR = ("UserPromptSubmit", "PreToolUse", "Notification", "Stop")
+UZUN_IS_SN = 120                                     # bu kadar süren bir iş bitince kurt uluyarak haber verir
 GUNLUK_SINIR = 2 * 1024 * 1024                       # 2 MB'ı geçince eski günlük .eski olur
 
 # Riskli görünen komutlar (yalnız uyarı için; kalıp eşleme güvenlik sınırı değildir, bkz. docs/KANCA_ARASTIRMASI.md)
@@ -51,12 +52,12 @@ def yorumla(olay):
     ad = olay.get("hook_event_name") or ""; arac = olay.get("tool_name") or ""; girdi = olay.get("tool_input") or {}
     kayit = {"zaman": time.strftime("%Y-%m-%d %H:%M:%S"), "olay": ad, "arac": arac}
     if ad == "UserPromptSubmit":
-        return "calisiyor", _("Claude işe koyuldu. Ben de izliyorum."), kayit
+        return "calisiyor", _("Claude işe koyuldu; ben de nöbetteyim."), kayit
     if ad == "Stop":
-        return "sevincli", _("Claude bu adımı bitirdi."), kayit
+        return "sevincli", _("İş bitti, patron! Bir göz atmak ister misin?"), kayit
     if ad == "Notification":
         kayit["ozet"] = _kisa(olay.get("message"), 120)
-        return "endiseli", _("Claude senden bir şey bekliyor: %s") % _kisa(olay.get("message"), 120), kayit
+        return "endiseli", _("Patron, Claude seni bekliyor: %s") % _kisa(olay.get("message"), 120), kayit
     if ad != "PreToolUse":
         return None, None, kayit
     if arac in ("Bash", "PowerShell"):
@@ -64,13 +65,13 @@ def yorumla(olay):
         kayit["ozet"] = _kisa(komut, 200); neden = risk(komut)
         if neden:
             kayit["risk"] = neden
-            return "endiseli", _("Dikkat: Claude %s.\n%s") % (neden, _kisa(komut, 140)), kayit
-        return "calisiyor", _("Claude bir komut çalıştırıyor: %s") % _kisa(komut), kayit
+            return "endiseli", _("Hop, patron! Claude %s. Gözünü dört aç.\n%s") % (neden, _kisa(komut, 140)), kayit
+        return "calisiyor", _("Claude bir komut çalıştırıyor, ben izliyorum: %s") % _kisa(komut), kayit
     if arac in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
         d = _dosya_adi(girdi); kayit["ozet"] = d
         if arac == "Write":
-            return "calisiyor", _("Claude bir dosya yazıyor: %s") % d, kayit
-        return "calisiyor", _("Claude bir dosyayı düzenliyor: %s") % d, kayit
+            return "calisiyor", _("Claude %s dosyasını yazıyor.") % d, kayit
+        return "calisiyor", _("Claude %s dosyasını kurcalıyor.") % d, kayit
     if arac in ("Read", "Grep", "Glob", "LS"):
         return "calisiyor", None, kayit                          # okuma: kurt çalışır görünür, balonu doldurmaz
     if arac.startswith("mcp__boru__"):
@@ -113,6 +114,14 @@ def dinle(kuyruk, port=None):
                 olay = None
             if isinstance(olay, dict):
                 mod, metin, kayit = yorumla(olay)
+                ad = olay.get("hook_event_name")
+                if ad == "UserPromptSubmit":
+                    zamanlayici["is_basi"] = time.time()
+                elif ad == "Stop":                                       # uzun bir işin sonunda uluma, kısa işte sevinç
+                    basla = zamanlayici.pop("is_basi", None)
+                    kuyruk.put(("ses", "uluma" if basla and time.time() - basla >= UZUN_IS_SN else "sevinc"))
+                elif kayit.get("risk"):
+                    kuyruk.put(("ses", "uyari"))
                 gunluge_yaz(kayit)
                 if mod:
                     kuyruk.put(("mod", mod))
