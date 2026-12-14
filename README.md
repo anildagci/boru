@@ -17,7 +17,7 @@ as **Claude Code** and **Codex**. It sits in the corner of your screen as a smal
 - **Method.** 25 working rules and checklists distilled from real projects, so you lose less work with AI.
 - **3D pack.** Drives your installed Blender from a drawing to a game-ready 3D character.
 
-<p align="center"><img src="docs/img/canli_kurt_tr.png" width="760" alt="Live wolf: busy while a file is edited, worried at a delete command, happy when the step is done"></p>
+<p align="center"><img src="docs/img/canli_kurt_en.gif" width="255" alt="Live wolf: busy while a file is edited, worried at a delete command, happy when the step is done"></p>
 
 > **Where it stands today:** the live wolf is new and for now **only watches and warns; it never stops anything**. The
 > watchdog only covers the 3D pack's folders and detects outside changes afterwards. Stopping actions before they happen

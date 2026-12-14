@@ -16,7 +16,7 @@ açık kaynaklı bir masaüstü yoldaşı. Ekranının köşesinde küçük bir 
 - **Yöntem.** Gerçek projelerden çıkmış 25 çalışma kuralı ve kontrol listeleriyle yapay zekâyla daha az emek kaybedersin.
 - **3B paketi.** Çizimden oyuna hazır 3B karaktere giden yolu kurulu Blender'ınla yürütür.
 
-<p align="center"><img src="docs/img/canli_kurt_tr.png" width="760" alt="Canlı kurt: dosya düzenlenirken çalışıyor, silme komutunda uyarıyor, iş bitince seviniyor"></p>
+<p align="center"><img src="docs/img/canli_kurt_tr.gif" width="255" alt="Canlı kurt: dosya düzenlenirken çalışıyor, silme komutunda uyarıyor, iş bitince seviniyor"></p>
 
 > **Bugünkü durum:** Canlı kurt yeni; şimdilik **yalnız izler ve uyarır, hiçbir işlemi durdurmaz**. Bekçi yalnız 3B
 > paketinin klasörlerine bakıyor ve dışarıda yapılan değişikliği sonradan fark ediyor. İşlemden önce durdurma ve tek

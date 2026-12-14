@@ -42,8 +42,8 @@ beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda 
      tamamen kapatılabilir; yalnız önemli anlarda. Yalnız serbest lisanslı (CC0) ya da stüdyonun kendi kaydı; kaynak ve
      lisans bir dosyada yazılı. Windows'ta `winsound` (ek kütüphane yok).
    - ✅ Daha sıcak konuşma dili (7 Aralık): uyarının ciddiyeti korunarak kişilikli metinler (ör. "Emin misin patron?"). TR ve EN.
-   - Sürüm numaraları (`boru.py` SURUM, `surum_bilgisi.txt`, `kurulum/boru.iss`), sürüm notu; etiket için proje sahibine sor.
-3. **README için hareketli GIF:** kurdun kendi çizimiyle (xvfb + `--shot` kareleri ya da doğrudan çizim) düzenleme →
+   - ✅ Sürüm numaraları 0.7.0 ve sürüm notu taslağı (14 Aralık; etiket bekliyor). (`boru.py` SURUM, `surum_bilgisi.txt`, `kurulum/boru.iss`), sürüm notu; etiket için proje sahibine sor.
+3. ✅ **README için hareketli GIF (14 Aralık):** kurdun kendi çizimiyle (xvfb + `--shot` kareleri ya da doğrudan çizim) düzenleme →
    silme uyarısı → sevinç akışı. 0.7 ile birlikte.
 4. **Blender eklentisi (0.8): kurt senin işine de tepki versin.** Blender eklentisi (GPL) aynı yerel dinleyiciye
    (`127.0.0.1`, `kanca.py`) haber gönderir: render başladı → kurt uyur, bitti → uyanıp sevinir, çöktü/iptal → havlar;
@@ -111,3 +111,12 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
   Oyun projelerinde ikili dosyalar (sahne, `.blend`, `.uasset`) git'le kolay geri alınamıyor.
 - **Öneri (sıra değişmedi, proje sahibine soruldu):** 5. madde "Kara kutu"yu 3-4'ün önüne almak. Rakiplerden ayıran en
   güçlü özellik ve video içeriği olarak en çarpıcısı ("BÖRÜ, geri getir!").
+
+### 14 Aralık 2026: 0.7.0 hazır, README'de hareketli kurt
+- Sürüm numaraları 0.7.0 yapıldı, sürüm notu yazıldı (`docs/surum_notlari/v0.7.0.md`). Etiket atılmadı: proje sahibine soruldu.
+  Etiket onaylanınca: yükleyiciyi yap, `v0.7.0` etiketiyle yayınla, `surum_notu` iş akışını çalıştır.
+- README'lerde hareketli görüntü (`docs/img/canli_kurt_tr.gif` / `_en.gif`): kurt işe koyulur → dosya düzenlenir → silme
+  uyarısı → iş bitti. Yeniden üretmek için: `xvfb-run /usr/bin/python3.12 docs/img/gif_yap.py tr` (ya da `en`).
+  Bunun için `boru.py`'ye yalnız denemede kullanılan `BORU_FILM` (kare kare kayıt) eklendi.
+- Hata düzeltmesi: Windows yolu başka sistemde okununca balonda tam yol görünüyordu; artık yalnız dosya adı.
+- Araştırma haftası değil (ISO 51). Sınamalar geçti; Windows'ta denenmedi.

@@ -18,7 +18,7 @@ Adımlar: kes, incele, oturt, birlestir, teslim
 from dil import _
 import os, sys, json, glob, time, shutil, threading, subprocess, queue, runpy, contextlib, traceback, math, re
 
-APP, SLOGAN, SURUM = _("BÖRÜ"), _("yapay zekâyla çalışırken emeğini koruyan kurt"), "0.6.2"
+APP, SLOGAN, SURUM = _("BÖRÜ"), _("yapay zekâyla çalışırken emeğini koruyan kurt"), "0.7.0"
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 SCR = os.path.join(BASE, "betikler")
 import dersler                                       # kullanıcı verisinin yeri: dersler.KOK (Belgeler\BORU)
@@ -1077,6 +1077,14 @@ def pencere(shot=None, mcp=None, sinama=None):
             kok.update(); x, y = kok.winfo_rootx(), kok.winfo_rooty()
             ImageGrab.grab(bbox=(x, y, x + W, y + H)).save(shot); kok.destroy()
         kok.after(int(float(os.environ.get("BORU_SHOT_SN", "1.6")) * 1000), cek)
+        film = os.environ.get("BORU_FILM")                       # README hareketli görüntüsü için kare kare kayıt (docs/img/gif_yap.py)
+        if film:
+            def kare(i=[0]):
+                from PIL import ImageGrab
+                x, y = kok.winfo_rootx(), kok.winfo_rooty()
+                ImageGrab.grab(bbox=(x, y, x + W, y + H)).save(os.path.join(film, "%04d_%d.png" % (i[0], int(time.time() * 1000)))); i[0] += 1
+                kok.after(100, kare)
+            kok.after(300, kare)
     tik(); kok.mainloop()
 
 

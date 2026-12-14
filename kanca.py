@@ -35,7 +35,7 @@ def _kisa(s, n=60):
 def _dosya_adi(girdi):
     for k in ("file_path", "notebook_path", "path"):
         if isinstance(girdi, dict) and girdi.get(k):
-            return os.path.basename(str(girdi[k]).rstrip("/\\")) or str(girdi[k])
+            return re.split(r"[/\\]", str(girdi[k]).rstrip("/\\"))[-1] or str(girdi[k])   # Windows ve Linux yolları
     return ""
 
 
