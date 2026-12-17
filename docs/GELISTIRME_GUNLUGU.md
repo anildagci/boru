@@ -30,7 +30,7 @@ Proje sahibi kod bilmiyor: her kayıt kısa ve sade Türkçe olmalı.
 
 ## Sıradakiler
 
-Sıra proje sahibiyle 24 Kasım 2026'da onaylandı (Blender/Godot/Unity eklentileri ve 3B karşılaştırması aynı gün eklendi). Yukarıdan aşağı ilerle; bir madde Windows ya da proje sahibi
+Sıra proje sahibiyle 24 Kasım 2026'da onaylandı (Blender/Godot/Unity eklentileri ve 3B karşılaştırması aynı gün eklendi; 17 Aralık'ta Kara kutu Blender'ın önüne alındı). Yukarıdan aşağı ilerle; bir madde Windows ya da proje sahibi
 beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda söyle.
 
 1. **Windows sınaması:** proje sahibi "şimdi deneyelim" dediğinde yapılır. Bekleme, sorma, hatırlatma; geliştirmeye devam et.
@@ -45,14 +45,14 @@ beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda 
    - ✅ Sürüm numaraları 0.7.0 ve sürüm notu taslağı (14 Aralık; etiket bekliyor). (`boru.py` SURUM, `surum_bilgisi.txt`, `kurulum/boru.iss`), sürüm notu; etiket için proje sahibine sor.
 3. ✅ **README için hareketli GIF (14 Aralık):** kurdun kendi çizimiyle (xvfb + `--shot` kareleri ya da doğrudan çizim) düzenleme →
    silme uyarısı → sevinç akışı. 0.7 ile birlikte.
-4. **Blender eklentisi (0.8): kurt senin işine de tepki versin.** Blender eklentisi (GPL) aynı yerel dinleyiciye
+4. **Kara kutu, "BÖRÜ, geri getir!":** Write/Edit öncesi dosyanın kopyası; riskli komut öncesi proje klasörünün anlık
+   kopyası (aynı içeriği iki kez saklamayan depo; büyük asset'lere dikkat; boyut sınırı ve eski kopyaları temizleme).
+   Kurda tıklayınca son değişiklikler listesi ve *Geri getir*. Proje sahibi 17 Aralık'ta öne aldı (rakiplerden ayıran özellik).
+5. **Blender eklentisi (0.8): kurt senin işine de tepki versin.** Blender eklentisi (GPL) aynı yerel dinleyiciye
    (`127.0.0.1`, `kanca.py`) haber gönderir: render başladı → kurt uyur, bitti → uyanıp sevinir, çöktü/iptal → havlar;
    kayıt; sahnede üçgen sayısı ya da doku boyutu sınırı aşınca uyarı (3B paketindeki ölçümlerle aynı mantık). Claude
    kullanmayan Blender kullanıcıları da kurdu kullanabilsin. Kurulum sade olmalı (BÖRÜ menüsünden "Blender'a ekle").
    Blender'ın `bpy.app.handlers` (render_init, render_complete, render_cancel, save_post) olaylarını kullan.
-5. **Kara kutu, "BÖRÜ, geri getir!":** Write/Edit öncesi dosyanın kopyası; riskli komut öncesi proje klasörünün anlık
-   kopyası (aynı içeriği iki kez saklamayan depo; büyük asset'lere dikkat; boyut sınırı ve eski kopyaları temizleme).
-   Kurda tıklayınca son değişiklikler listesi ve *Geri getir*.
 6. **"Emin misin patron?": işlemden önce sor.** Claude Code `PreToolUse` ile silme, üstüne yazma, `git push -f`,
    `git reset --hard` gibi işlemlerde kurt kendi penceresinde sorar; *Hayır* → `deny`. Oyun projesi kuralları (`Assets`,
    `.tscn`, `.unity`, `.blend`, kayıt dosyaları). Sonra Codex (yalnız `deny` destekli).
@@ -109,7 +109,7 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
 - **Gerçek olaylar** koruma ihtiyacını gösteriyor: yapay zekâ ajanlarının proje klasörünü ya da diski silmesi (Claude Code
   ile on binlerce dosyanın silinmesi, bir Unity projesinde 100 GB kayıp, bir sürücünün tamamen silinmesi haberleri).
   Oyun projelerinde ikili dosyalar (sahne, `.blend`, `.uasset`) git'le kolay geri alınamıyor.
-- **Öneri (sıra değişmedi, proje sahibine soruldu):** 5. madde "Kara kutu"yu 3-4'ün önüne almak. Rakiplerden ayıran en
+- **Öneri (17 Aralık'ta proje sahibi onayladı, uygulandı):** 5. madde "Kara kutu"yu 3-4'ün önüne almak. Rakiplerden ayıran en
   güçlü özellik ve video içeriği olarak en çarpıcısı ("BÖRÜ, geri getir!").
 
 ### 14 Aralık 2026: 0.7.0 hazır, README'de hareketli kurt
@@ -124,3 +124,4 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
 ### 17 Aralık 2026: 0.7.0 yayını
 - Proje sahibi onayladı. Bu ortamdan etiket gönderilemiyor (izin yok); bu yüzden `derle` iş akışına `etiket` girdisi eklendi:
   Actions > derle > Run, `etiket` = `v0.7.0` → derler, etiketi ve yayını oluşturur, notu `docs/surum_notlari/` altından alır.
+- Proje sahibi "Geri getir" özelliğini öne aldı: Sıradakiler'de 4. madde artık Kara kutu, Blender eklentisi 5.
