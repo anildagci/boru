@@ -1,9 +1,14 @@
-# BÖRÜ'yü (BORU.exe) ve yükleyiciyi derler. Etiket (v*) gönderilince ikisini Release'e ekler.
+# BÖRÜ'yü (BORU.exe) ve yükleyiciyi derler. Etiket (v*) gönderilince ya da elle çalıştırırken `etiket` verilince
+# yükleyiciyi Release'e ekler (etiket yoksa main'in o anki halinden oluşturulur; not docs/surum_notlari/<etiket>.md).
 name: derle
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      etiket:
+        description: "Yayınlanacak sürüm etiketi (ör. v0.7.0); boş bırakılırsa yalnız derler"
+        required: false
 permissions:
   contents: write
 jobs:
@@ -31,8 +36,11 @@ jobs:
             dist/BORU.exe
             kurulum/cikti/*.exe
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || startsWith(inputs.etiket, 'v')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${GITHUB_REF_NAME}" kurulum/cikti/*.exe --clobber || gh release create "${GITHUB_REF_NAME}" kurulum/cikti/*.exe --title "BÖRÜ ${GITHUB_REF_NAME}" --notes "Otomatik derleme / automated build"
+          ETIKET: ${{ inputs.etiket || github.ref_name }}
+        run: |
+          NOT="docs/surum_notlari/$ETIKET.md"; [ -f "$NOT" ] || { echo "Otomatik derleme / automated build" > /tmp/not.md; NOT=/tmp/not.md; }
+          gh release upload "$ETIKET" kurulum/cikti/*.exe --clobber || gh release create "$ETIKET" kurulum/cikti/*.exe --target "$GITHUB_SHA" --title "BÖRÜ $ETIKET" --notes-file "$NOT"

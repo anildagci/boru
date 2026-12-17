@@ -113,10 +113,14 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
   güçlü özellik ve video içeriği olarak en çarpıcısı ("BÖRÜ, geri getir!").
 
 ### 14 Aralık 2026: 0.7.0 hazır, README'de hareketli kurt
-- Sürüm numaraları 0.7.0 yapıldı, sürüm notu yazıldı (`docs/surum_notlari/v0.7.0.md`). Etiket atılmadı: proje sahibine soruldu.
+- Sürüm numaraları 0.7.0 yapıldı, sürüm notu yazıldı (`docs/surum_notlari/v0.7.0.md`). Proje sahibi 17 Aralık’ta onayladı; yayınlandı (aşağıya bak).
   Etiket onaylanınca: yükleyiciyi yap, `v0.7.0` etiketiyle yayınla, `surum_notu` iş akışını çalıştır.
 - README'lerde hareketli görüntü (`docs/img/canli_kurt_tr.gif` / `_en.gif`): kurt işe koyulur → dosya düzenlenir → silme
   uyarısı → iş bitti. Yeniden üretmek için: `xvfb-run /usr/bin/python3.12 docs/img/gif_yap.py tr` (ya da `en`).
   Bunun için `boru.py`'ye yalnız denemede kullanılan `BORU_FILM` (kare kare kayıt) eklendi.
 - Hata düzeltmesi: Windows yolu başka sistemde okununca balonda tam yol görünüyordu; artık yalnız dosya adı.
 - Araştırma haftası değil (ISO 51). Sınamalar geçti; Windows'ta denenmedi.
+
+### 17 Aralık 2026: 0.7.0 yayını
+- Proje sahibi onayladı. Bu ortamdan etiket gönderilemiyor (izin yok); bu yüzden `derle` iş akışına `etiket` girdisi eklendi:
+  Actions > derle > Run, `etiket` = `v0.7.0` → derler, etiketi ve yayını oluşturur, notu `docs/surum_notlari/` altından alır.
