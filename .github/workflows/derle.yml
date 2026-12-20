@@ -35,6 +35,9 @@ jobs:
       - name: Yükleyici
         shell: cmd
         run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" kurulum\boru.iss'
+      - name: Installer consent and uninstall smoke test
+        shell: pwsh
+        run: ./sinama/kurulum_sinama.ps1
       - name: Validate product metadata and release tag
         shell: pwsh
         run: |
@@ -48,7 +51,11 @@ jobs:
           $installer = Get-Item "kurulum/cikti/BORU_Kurulum_$version.exe"
           foreach ($file in @($app, $installer)) {
             $metadata = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($file.FullName)
-            if ($metadata.ProductName -ne $product -or $metadata.ProductVersion -ne $version) {
+            # Inno Setup may pad string resources with spaces/NULs. Normalize padding only.
+            $name = ([string]$metadata.ProductName).Trim([char[]]@([char]0, [char]32))
+            $textVersion = ([string]$metadata.ProductVersion).Trim([char[]]@([char]0, [char]32))
+            $binaryVersion = "$($metadata.ProductMajorPart).$($metadata.ProductMinorPart).$($metadata.ProductBuildPart).$($metadata.ProductPrivatePart)"
+            if ($name -cne $product -or $textVersion -cne $version -or $binaryVersion -ne "$version.0") {
               throw "Unexpected product metadata: $($file.Name) $($metadata.ProductName) $($metadata.ProductVersion)"
             }
           }
