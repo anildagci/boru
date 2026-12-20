@@ -68,7 +68,7 @@ or dragon? Share it; we'll show the best ones here.
 
 1. Download `BORU_Kurulum_<version>.exe` from [Releases](https://github.com/anildagci/boru/releases) and run it.
    No administrator rights needed. The installer is not code-signed yet, so Windows may say *Unknown publisher*:
-   click *More info → Run anyway*. (A signed installer is in the 90-day plan.)
+   do not bypass the warning blindly. See the [code-signing policy](CODE_SIGNING.md) for status and verification.
 2. Open BÖRÜ. If Claude Code or Codex is installed and not connected, the wolf offers to connect (it backs up the
    settings file and writes only the `boru` entry). Restart that app.
 3. Optionally turn on the live wolf: right-click > **Live wolf (Claude Code)…**.
@@ -138,8 +138,8 @@ already have Claude or Codex. The rules are also a dataset on Hugging Face:
 ## Privacy
 
 Everything stays on your computer: settings, log, the live-wolf log (`kanca_gunlugu.jsonl`), lessons and your own mascots
-live in `Documents\BORU`. **By default BÖRÜ sends nothing.** On first launch it asks once whether you want to send an
-*anonymous* weekly usage summary; everything it would send is first written to `Documents\BORU\gonderilenler`. Details:
+live in `Documents\BORU`. **Feedback is off by default.** The upcoming installer offers an unchecked opt-in;
+standalone builds ask on first launch. Fixed usage statistics may be public and used for model training. The exact package is first written to `Documents\BORU\gonderilenler`. Details:
 [PRIVACY.md](PRIVACY.md).
 
 ## Honest limits

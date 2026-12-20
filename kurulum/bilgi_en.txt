@@ -14,11 +14,18 @@ Where does BÖRÜ write?
 • Installation: your own user folder (no administrator rights needed).
 • Your settings, log and your own mascots: Documents\BORU
 • Claude Code / Codex settings: only if you click "Connect" or "Turn on", after a backup, only BÖRÜ's own entries.
-• Nothing leaves your computer by default.
+• Feedback is off by default; the optional checkbox on the next Tasks screen is unchecked, including upgrades. You can turn it on or off in BÖRÜ's right-click menu.
+
+Privacy and optional feedback
+• If you opt in, at most weekly BÖRÜ sends fixed usage counts, durations and lesson categories, version, language and OS family to a Cloudflare Worker. No free text, file paths, questions or profiles. Only activity after consent is considered. Public statistics may be published as an open dataset and used to improve BÖRÜ and train its model.
+• You can inspect the prepared package in Documents\BORU\gonderilenler, and withdraw consent at any time. Withdrawal stops future sends; previously published data cannot necessarily be recalled.
+• The optional local model uses Ollama locally; downloading a model contacts Ollama's registry only when requested.
+• Full privacy policy: https://github.com/anildagci/boru/blob/main/PRIVACY.md
+• Uninstall: first disconnect Claude/Codex, disable the live wolf and feedback in the app if enabled. The uninstaller removes the application; your Documents\BORU and Claude/Codex configuration are retained.
 
 Good to know (honestly)
 • For now the live wolf only watches and warns; it cannot stop Claude's actions. Asking before actions and undo come next.
 • The live wolf works with Claude Code only; not in the Claude chat or Cowork.
 • BÖRÜ is a rule-based tool; it is not an AI model itself.
-• The installer is unsigned: Windows may show "Unknown publisher" ("More info" > "Run anyway").
+• For unsigned releases Windows may show "Unknown publisher". Obtain BÖRÜ only from its official GitHub Releases and verify the published checksums. Signing status: CODE_SIGNING.md.
 • Uninstalling keeps Documents\BORU and your Claude/Codex settings.
