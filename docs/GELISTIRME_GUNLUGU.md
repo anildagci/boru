@@ -125,3 +125,10 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
 - Proje sahibi onayladı. Bu ortamdan etiket gönderilemiyor (izin yok); bu yüzden `derle` iş akışına `etiket` girdisi eklendi:
   Actions > derle > Run, `etiket` = `v0.7.0` → derler, etiketi ve yayını oluşturur, notu `docs/surum_notlari/` altından alır.
 - Proje sahibi "Geri getir" özelliğini öne aldı: Sıradakiler'de 4. madde artık Kara kutu, Blender eklentisi 5.
+
+### 21 Aralık 2026: SignPath hazırlığı (proje sahibi başlattı)
+- `signpath-readiness` dalı: ücretsiz kod imzalama (SignPath Foundation) başvurusu için hazırlık; onay bekleniyor.
+- O dal birleşene kadar `geribildirim.py`, `sunucu/geribildirim/`, `PRIVACY.md`, `.github/workflows/derle.yml`, `kurulum/`
+  dosyalarına dokunma (çakışma olmasın). Gizlilik sıkılaştırması ve yeni geri bildirim izni o dalda zaten var.
+- Birleşince derleme iş akışı yayın yapamaz; sürümü proje sahibi elle onaylar ve yayınlar (bkz. CODE_SIGNING.md).
+- Kendi yapay zekâ modeli / veri paneli önerisi (ChatGPT): şimdilik hayır; gerçek kullanıcı yok. ~50 düzenli kullanıcıda yeniden konuşulacak.
