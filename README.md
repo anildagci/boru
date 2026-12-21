@@ -68,7 +68,8 @@ or dragon? Share it; we'll show the best ones here.
 
 1. Download `BORU_Kurulum_<version>.exe` from [Releases](https://github.com/anildagci/boru/releases) and run it.
    No administrator rights needed. The installer is not code-signed yet, so Windows may say *Unknown publisher*:
-   do not bypass the warning blindly. See the [code-signing policy](CODE_SIGNING.md) for status and verification.
+   download it **only** from the official Releases page above, then click *More info → Run anyway*. To verify the file,
+   compare its SHA-256 with the `SHA256SUMS.txt` published on the same release. Status: [code-signing policy](CODE_SIGNING.md).
 2. Open BÖRÜ. If Claude Code or Codex is installed and not connected, the wolf offers to connect (it backs up the
    settings file and writes only the `boru` entry). Restart that app.
 3. Optionally turn on the live wolf: right-click > **Live wolf (Claude Code)…**.

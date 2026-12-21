@@ -1,4 +1,6 @@
-# Build unsigned review artifacts only. Release publication and signing require a separate approved process.
+# Builds unsigned review artifacts. PRs, pushes and tags never publish.
+# Until code signing is active: a manual run on main with `etiket` (e.g. v0.8.0), after the maintainer approved the release,
+# publishes those unsigned artifacts as a GitHub release (notes: docs/surum_notlari/<etiket>.md). See CODE_SIGNING.md.
 name: derle
 on:
   pull_request:
@@ -6,6 +8,10 @@ on:
     branches: [main]
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      etiket:
+        description: "Unsigned release tag to publish from main (e.g. v0.8.0); empty = build only"
+        required: false
 permissions:
   contents: read
 jobs:
@@ -70,3 +76,29 @@ jobs:
           name: boru-unsigned-${{ github.sha }}
           path: unsigned/
           if-no-files-found: error
+  yayin:
+    needs: windows
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && startsWith(inputs.etiket, 'v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: boru-unsigned-${{ github.sha }}
+          path: unsigned
+      - name: Publish unsigned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIKET: ${{ inputs.etiket }}
+        run: |
+          set -euo pipefail
+          SURUM=$(sed -n 's/^#define Surum "\([0-9.]*\)"/\1/p' kurulum/boru.iss)
+          [ "$ETIKET" = "v$SURUM" ] || { echo "Tag $ETIKET does not match product version $SURUM"; exit 1; }
+          if gh release view "$ETIKET" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "Release $ETIKET already exists"; exit 1; fi
+          NOT="docs/surum_notlari/$ETIKET.md"; [ -f "$NOT" ] || { echo "Missing release notes $NOT"; exit 1; }
+          gh release create "$ETIKET" unsigned/BORU_Kurulum_*.exe unsigned/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "BÖRÜ $ETIKET" --notes-file "$NOT"
