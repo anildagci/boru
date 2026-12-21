@@ -47,6 +47,11 @@ BÖRÜ keeps a short local log of them in `Documents\BORU\kanca_gunlugu.jsonl` (
 first 200 characters of a command). This log is never part of feedback. Turning the live wolf off removes only BÖRÜ's
 entries from the settings file.
 
+**Black box:** while the live wolf is on, just before Claude Code writes or edits a file, BÖRÜ copies that file's current
+content to `Documents\BORU\karakutu` (with its full path), so it can be brought back. Files larger than 64 MB are not
+copied. Copies older than 30 days, or beyond 1 GB in total, are deleted automatically. Nothing from the black box is ever
+sent anywhere; you can delete the folder at any time.
+
 ## Türkçe
 
 **BÖRÜ varsayılan olarak hiçbir şey göndermez.** Tuttuğu her şey (ayarlar, günlük, ders adayları, kendi maskotların)
@@ -91,3 +96,8 @@ yedekleyerek) kendi girdilerini ekler. Bu haberler yalnız kendi bilgisayarında
 çıkmaz. BÖRÜ bunların kısa bir yerel günlüğünü `Belgeler\BORU\kanca_gunlugu.jsonl` dosyasında tutar (zaman, olay, araç
 adı, dosya adı ya da komutun ilk 200 karakteri). Bu günlük hiçbir zaman geri bildirime girmez. Canlı kurdu kapatınca ayar
 dosyasından yalnız BÖRÜ'nün girdileri silinir.
+
+**Kara kutu:** canlı kurt açıkken Claude Code bir dosyayı yazmadan ya da düzenlemeden hemen önce BÖRÜ o dosyanın o anki
+içeriğini (tam yoluyla birlikte) `Belgeler\BORU\karakutu` altına kopyalar; böylece geri getirilebilir. 64 MB'tan büyük
+dosyalar kopyalanmaz. 30 günden eski ya da toplamı 1 GB'ı aşan kopyalar kendiliğinden silinir. Kara kutudan hiçbir şey
+hiçbir yere gönderilmez; klasörü istediğin an silebilirsin.

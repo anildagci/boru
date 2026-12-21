@@ -9,6 +9,7 @@ import os, re, json, time, threading, shutil
 PORT = int(os.environ.get("BORU_KANCA_PORT") or 47391)
 YOL = "/kanca"
 OLAYLAR = ("UserPromptSubmit", "PreToolUse", "Notification", "Stop")
+DUZENLEYEN = ("Write", "Edit", "MultiEdit", "NotebookEdit")    # bunlardan önce dosyanın kopyası kara kutuya girer
 UZUN_IS_SN = 120                                     # bu kadar süren bir iş bitince kurt uluyarak haber verir
 GUNLUK_SINIR = 2 * 1024 * 1024                       # 2 MB'ı geçince eski günlük .eski olur
 
@@ -67,7 +68,7 @@ def yorumla(olay):
             kayit["risk"] = neden
             return "endiseli", _("Hop, patron! Claude %s. Gözünü dört aç.\n%s") % (neden, _kisa(komut, 140)), kayit
         return "calisiyor", _("Claude bir komut çalıştırıyor, ben izliyorum: %s") % _kisa(komut), kayit
-    if arac in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
+    if arac in DUZENLEYEN:
         d = _dosya_adi(girdi); kayit["ozet"] = d
         if arac == "Write":
             return "calisiyor", _("Claude %s dosyasını yazıyor.") % d, kayit
@@ -122,6 +123,16 @@ def dinle(kuyruk, port=None):
                     kuyruk.put(("ses", "uluma" if basla and time.time() - basla >= UZUN_IS_SN else "sevinc"))
                 elif kayit.get("risk"):
                     kuyruk.put(("ses", "uyari"))
+                if ad == "PreToolUse" and olay.get("tool_name") in DUZENLEYEN:
+                    girdi = olay.get("tool_input") or {}
+                    yol = next((girdi.get(a) for a in ("file_path", "notebook_path") if isinstance(girdi, dict) and girdi.get(a)), None)
+                    try:                                                  # kara kutu: dosya değişmeden önce kopyası (yanıt bundan sonra gider)
+                        import karakutu
+                        k = karakutu.sakla(yol, olay.get("tool_name"), olay.get("cwd")) if yol else None
+                        if k:
+                            kayit["karakutu"] = k.get("durum")
+                    except Exception:
+                        kayit["karakutu"] = "hata"
                 gunluge_yaz(kayit)
                 if mod:
                     kuyruk.put(("mod", mod))
@@ -144,6 +155,14 @@ def dinle(kuyruk, port=None):
         return None
     sunucu.daemon_threads = True
     threading.Thread(target=sunucu.serve_forever, daemon=True).start()
+
+    def eskileri_temizle():
+        try:
+            import karakutu
+            karakutu.temizle()
+        except Exception:
+            pass
+    threading.Thread(target=eskileri_temizle, daemon=True).start()
     return sunucu
 
 

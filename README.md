@@ -42,6 +42,10 @@ Updates stay on your computer (`127.0.0.1`); if BÖRÜ is closed, Claude Code ju
 entries to Claude Code's settings file (`~/.claude/settings.json`), after a backup, and removes only those when you turn
 it off from the same menu.
 
+**Black box (new):** while the live wolf is on, just before Claude writes or edits a file, the wolf keeps a copy of
+that file in `Documents\BORU\karakutu`. The "BÖRÜ, bring it back!" button comes in the next release; for now copies are
+only kept. Deletions done by commands (e.g. `rm`) are not copied yet.
+
 Sounds are quiet and only play at important moments; right-click > **Sounds** turns them off completely. They are
 free (CC0) sounds BÖRÜ generates itself ([sesler/LISANS.md](sesler/LISANS.md)).
 

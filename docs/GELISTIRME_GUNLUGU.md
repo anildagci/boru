@@ -48,6 +48,9 @@ beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda 
 4. **Kara kutu, "BÖRÜ, geri getir!":** Write/Edit öncesi dosyanın kopyası; riskli komut öncesi proje klasörünün anlık
    kopyası (aynı içeriği iki kez saklamayan depo; büyük asset'lere dikkat; boyut sınırı ve eski kopyaları temizleme).
    Kurda tıklayınca son değişiklikler listesi ve *Geri getir*. Proje sahibi 17 Aralık'ta öne aldı (rakiplerden ayıran özellik).
+   - ✅ 1. parça (21 Aralık): Write/Edit öncesi kopya (`karakutu.py`, aynı içerik bir kez, 64 MB/1 GB/30 gün sınırı).
+   - 2. parça: kurda tıklayınca/menüden "Son değişiklikler" penceresi ve *Geri getir* (`karakutu.son_degisiklikler`, `geri_getir` hazır).
+   - 3. parça: riskli komuttan (rm, git reset --hard…) önce proje klasörünün anlık kopyası (büyük asset sınırıyla).
 5. **Blender eklentisi (0.8): kurt senin işine de tepki versin.** Blender eklentisi (GPL) aynı yerel dinleyiciye
    (`127.0.0.1`, `kanca.py`) haber gönderir: render başladı → kurt uyur, bitti → uyanıp sevinir, çöktü/iptal → havlar;
    kayıt; sahnede üçgen sayısı ya da doku boyutu sınırı aşınca uyarı (3B paketindeki ölçümlerle aynı mantık). Claude
@@ -132,3 +135,18 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
   dosyalarına dokunma (çakışma olmasın). Gizlilik sıkılaştırması ve yeni geri bildirim izni o dalda zaten var.
 - Birleşince derleme iş akışı yayın yapamaz; sürümü proje sahibi elle onaylar ve yayınlar (bkz. CODE_SIGNING.md).
 - Kendi yapay zekâ modeli / veri paneli önerisi (ChatGPT): şimdilik hayır; gerçek kullanıcı yok. ~50 düzenli kullanıcıda yeniden konuşulacak.
+
+### 21 Aralık 2026: kara kutu, 1. parça (+ araştırma)
+- Canlı kurt açıkken Claude bir dosyayı yazmadan/düzenlemeden hemen önce kurt kopyasını `Belgeler\BORU\karakutu`'ya saklıyor.
+  Kopya, kurt Claude Code'a "tamam" demeden alınıyor; yani dosya değişmeden önce. Aynı içerik bir kez saklanır; 64 MB'tan
+  büyük dosya saklanmaz; 30 gün / 1 GB sınırı aşılınca en eskiler silinir. Geri getirme kodda hazır, düğmesi gelecek hafta.
+- Sınama: `sinama/karakutu_sinama.py` (saklama, geri getirme, silinmiş dosyayı geri getirme, temizlik, kancadan önce kopya). Geçti.
+  Windows'ta denenmedi. PRIVACY.md'de yalnız canlı kurt bölümüne ekleme yapıldı (SignPath dalıyla çakışmasın diye).
+
+#### Araştırma (ISO hafta 52)
+- Yapay zekâ ajanlarının proje silmesi 2026 boyunca sürüyor (Google AI Studio'da bir RPG projesinin tamamı, Cursor'da
+  "checkpoint geri getirmedi" şikâyetleri). Ortak ders: araç içi "checkpoint"ler komutla yapılan silmeyi ve elle yapılan
+  değişikliği geri getirmiyor. BÖRÜ'nün kara kutusu araçtan bağımsız ve diskte; 3. parça (komut öncesi anlık kopya) bu yüzden önemli.
+- Unity'nin kendi yapay zekâ asistanında da "checkpoint" var: Unity kullanıcıları için fark, BÖRÜ'nün Claude/Codex ve Blender'ı da kapsaması olmalı.
+- Claude Code kancalarında `Notification` için `agent_needs_input` / `agent_completed` eşleştiricileri var (v2.1.198+): kurdun
+  "seni bekliyor" tepkisi daha isabetli yapılabilir. Öneri olarak not edildi, sıra değişmedi.
