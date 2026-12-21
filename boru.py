@@ -374,7 +374,7 @@ def pencere(shot=None, mcp=None, sinama=None):
     """mcp verilirse: MCP kipinin kurdu. Panel açılmaz (iş modelden gelir); mesajlar ve onay soruları mcp["kuyruk"]tan okunur.
     sinama (yalnız kaynaktan çalışırken): "evet|hayir:<bekle sn>:<ekran.png>" soru gelince ekran görüntüsü alır, sonra düğmeye basar."""
     import tkinter as tk
-    from tkinter import filedialog, ttk
+    from tkinter import filedialog, ttk, messagebox
     SAYDAM, W, H = "#00ff01", 340, 580
     kok = tk.Tk(); kok.title(APP); kok.overrideredirect(True); kok.attributes("-topmost", True)
     kok.config(bg=SAYDAM)
@@ -879,6 +879,8 @@ def pencere(shot=None, mcp=None, sinama=None):
     gb = tk.BooleanVar(value=geribildirim.izin() is True)
 
     def gb_degistir():
+        if gb.get() and not messagebox.askyesno(_("Anonim geri bildirim gönder"), geribildirim.bilgi(dil_mod.DIL), parent=kok):
+            gb.set(False)
         geribildirim.izin_yaz(gb.get())
         S["metin"] = (_("Anonim geri bildirim açık. Haftada en çok bir kez, gönderdiklerimi önce Belgeler\\BORU\\gonderilenler'e yazarım.")
                       if gb.get() else _("Anonim geri bildirim kapalı. Hiçbir şey göndermem."))
@@ -1037,11 +1039,11 @@ def pencere(shot=None, mcp=None, sinama=None):
 
     def gb_sor():
         """Bir kez sorar (yanıtsız kalırsa bir sonraki açılışta yeniden). Başka bir soru ekrandaysa bu açılışta sormaz."""
-        if geribildirim.izin() is not None or S.get("soru") or (shot and not os.environ.get("BORU_GB_SINA")):
+        if mcp or (shot and not os.environ.get("BORU_GB_SINA")):
+            return
+        if geribildirim.izin() is not None or S.get("soru"):
             if geribildirim.izin() is True:
                 geribildirim.arka_planda(SURUM, dil_mod.DIL)
-            return
-        if mcp:                                  # model çalışırken sorma (onay sorularıyla çakışır); bir sonraki normal açılışta sorulur
             return
 
         def geri(cevap):
@@ -1049,9 +1051,7 @@ def pencere(shot=None, mcp=None, sinama=None):
             geribildirim.izin_yaz(evet); gb.set(evet)
             S["metin"] = (_("Teşekkürler! Haftada en çok bir kez anonim özet gönderirim; önce Belgeler\\BORU\\gonderilenler'e yazarım. Sağ tık menüsünden istediğin an kapatabilirsin.")
                           if evet else _("Peki, hiçbir şey göndermem. Fikrin değişirse sağ tık > Anonim geri bildirim gönder."))
-        S["soru"] = {"metin": _("BÖRÜ'yü geliştirmemize yardım eder misin?\n\nHaftada en çok bir kez anonim bir kullanım özeti göndereyim: hangi adım kaç kez çalıştı ya da durdu, "
-                                "hangi dersler çıktı. Dosya, klasör ve kişi adı, model notu, görsel GÖNDERİLMEZ. Gönderdiğim her şeyi önce Belgeler\\BORU\\gonderilenler'e "
-                                "yazarım; istediğin an kapatırsın.\nAyrıntı: github.com/anildagci/boru → PRIVACY.md"),
+        S["soru"] = {"metin": geribildirim.bilgi(dil_mod.DIL),
                      "secenekler": [_("Evet, gönder"), _("Hayır")], "geri": geri, "cevap": None}
     if not os.environ.get("BORU_EV") or os.environ.get("BORU_GB_SINA"):
         kok.after(2500, gb_sor)
