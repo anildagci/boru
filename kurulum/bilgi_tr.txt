@@ -14,11 +14,18 @@ BÖRÜ nereye ne yazar?
 • Kurulum: kendi kullanıcı klasörüne (yönetici izni gerekmez).
 • Ayarların, günlüğün, kendi maskotların: Belgeler\BORU
 • Claude Code / Codex ayarı: yalnız sen "Bağla" ya da "Aç" dersen, önce yedek alarak, yalnız BÖRÜ'nün kendi girdileri.
-• Hiçbir şey varsayılan olarak bilgisayarından dışarı gönderilmez.
+• Geri bildirim varsayılan olarak kapalıdır; sonraki görevler ekranındaki isteğe bağlı kutu, güncellemeler dahil, işaretli değildir. BÖRÜ'nün sağ tık menüsünden açıp kapatabilirsin.
+
+Gizlilik ve isteğe bağlı geri bildirim
+• İzin verirsen BÖRÜ haftada en çok bir kez sabit kullanım sayıları, süreler, ders kategorileri, sürüm, dil ve işletim sistemi ailesini Cloudflare Worker'a gönderir. Serbest metin, dosya yolu, soru ve profil gönderilmez. Yalnız izin sonrasındaki kayıtlar değerlendirilir. İstatistikler açık veri seti olarak yayımlanabilir, BÖRÜ'yü geliştirmek ve modelini eğitmek için kullanılabilir.
+• Hazırlanan paketi Belgeler\BORU\gonderilenler altında görebilir, iznini istediğin an geri çekebilirsin. Bu, gelecekteki gönderimleri durdurur; önceden yayımlanmış veriler her zaman geri alınamaz.
+• İsteğe bağlı yerel model Ollama'yı yerel olarak kullanır; model indirme yalnız istediğinde Ollama deposuna bağlanır.
+• Tam gizlilik politikası: https://github.com/anildagci/boru/blob/main/PRIVACY.md
+• Kaldırma: önce uygulamada etkinse Claude/Codex bağlantılarını, canlı kurdu ve geri bildirimi kapat. Kaldırıcı uygulamayı kaldırır; Belgeler\BORU ve Claude/Codex ayarların korunur.
 
 Bilmen gerekenler (dürüstçe)
 • Canlı kurt şimdilik yalnız izler ve uyarır; Claude'un bir işlemini durduramaz. İşlemden önce sorma ve geri alma sıradaki işler.
 • Canlı kurt yalnız Claude Code'la çalışır; Claude sohbeti ve Cowork'te çalışmaz.
 • BÖRÜ kurallarla çalışan bir araçtır; kendisi bir yapay zekâ modeli değildir.
-• Yükleyici imzasız: Windows "Bilinmeyen yayımcı" uyarısı gösterebilir ("Ek bilgi" > "Yine de çalıştır").
+• İmzasız sürümlerde Windows "Bilinmeyen yayımcı" uyarısı gösterebilir. BÖRÜ’yü yalnız resmî GitHub Releases sayfasından edin ve yayımlanmış sağlama toplamlarını doğrula. İmza durumu: CODE_SIGNING.md.
 • Kaldırırken Belgeler\BORU ve Claude/Codex ayarların silinmez.

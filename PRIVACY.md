@@ -7,26 +7,31 @@
 **By default BÖRÜ sends nothing.** Everything it keeps (settings, log, lesson candidates, your own mascots) stays on your
 computer in `Documents\BORU`.
 
-### Optional anonymous feedback (off unless you turn it on)
+### Optional usage feedback (off unless you turn it on)
 
-On first launch BÖRÜ asks once whether you want to help improve it. Only if you answer **Yes** (or later tick
-*right-click → Send anonymous feedback*) does it send, **at most once a week**, an anonymous summary of the log entries
-since the last summary.
+This describes the upcoming installer and updated Worker; earlier installers did not offer the installation checkbox,
+and older server records may contain lesson titles and persistent random identifiers. The server update must be deployed
+and historical stored records reviewed before releasing this version.
 
-**Sent:** BÖRÜ version, language, Windows version, a random installation id (generated on your computer, not linked to
-you), per-tool call / error counts and median duration, how approval questions ended (accepted / rejected / unanswered),
-lesson candidates (type, title with file paths, numbers and anything in quotes removed, number of evidence).
+The installer shows this policy and offers an **unchecked** feedback option. Standalone builds ask on first launch.
+You may enable or disable it at any time in the right-click menu. The new consent is stored separately in
+`Documents\BORU\geribildirim_ayar.json`; it starts a new collection period and does not reuse legacy consent.
+Only activity after explicit consent is considered. An update without the checkbox selected opts out.
 
-**Never sent:** file or folder names, person or character names, your or the model's notes, BÖRÜ's full replies, images,
-models, test runs.
+**Sent:** app version, language, OS family, random per-packet ID, fixed tool call/error counts and median duration,
+approval counts and lesson categories/evidence counts. Actual journal timestamps, file/folder/person names, profiles,
+questions, lesson titles, model notes, images, models and test runs are not sent. Profile/question/note tools are excluded.
 
-**Before sending,** BÖRÜ writes the exact package to `Documents\BORU\gonderilenler\` so you can see what left your
-computer (*right-click → Show what was sent*). You can turn it off at any time.
+At most once a week during ordinary use, BÖRÜ saves the exact intended payload to
+`Documents\BORU\gonderilenler\` before sending via HTTPS. A local log records successful or failed requests.
+Turning feedback off stops new sends; a request already in progress may finish. Previously public data cannot always be recalled.
 
-**Where it goes:** a Cloudflare Worker (`boru-geribildirim.anilcan-dagci.workers.dev`, source in
-[`sunucu/geribildirim`](sunucu/geribildirim)). Your IP address is not stored; only a daily, non-reversible hash is kept for
-two days to limit abuse. Because the data is anonymous, it is **public**: anyone can read it at `/veri`, and curated parts
-will be published as an open dataset (e.g. on Hugging Face) to improve BÖRÜ and, later, to train its small model.
+**Destination and use:** Cloudflare Worker (`boru-geribildirim.anilcan-dagci.workers.dev`, source in
+[`sunucu/geribildirim`](sunucu/geribildirim)) stores validated statistics in Cloudflare KV. The Worker uses a daily IP-derived
+hash for rate limiting (two-day retention); this is not raw IP storage by the application and is not a guarantee of anonymity.
+Cloudflare processes network requests. Statistics returned by `/veri` omit packet identifiers, precise times and free text.
+Curated statistics may be publicly released (e.g. on Hugging Face) to improve BÖRÜ or train its small model. Do not opt in
+if you do not agree with this use. Public feedback is not automatically used as trustworthy training data.
 
 ### Local model (optional)
 
@@ -57,26 +62,31 @@ sent anywhere; you can delete the folder at any time.
 **BÖRÜ varsayılan olarak hiçbir şey göndermez.** Tuttuğu her şey (ayarlar, günlük, ders adayları, kendi maskotların)
 bilgisayarında, `Belgeler\BORU` altında kalır.
 
-### İsteğe bağlı anonim geri bildirim (sen açmadıkça kapalı)
+### İsteğe bağlı kullanım geri bildirimi (sen açmadıkça kapalı)
 
-İlk açılışta BÖRÜ bir kez, geliştirmemize yardım etmek isteyip istemediğini sorar. Yalnız **Evet** dersen (ya da sonradan
-*sağ tık → Anonim geri bildirim gönder*'i işaretlersen) **haftada en çok bir kez**, son özetten bu yana günlük kayıtlarının
-anonim bir özetini gönderir.
+Bu bölüm yeni yükleyici ve güncellenmiş Worker içindir. Önceki yükleyicilerde kurulum kutusu yoktu; eski sunucu
+kayıtları ders başlığı ve kalıcı rastgele kimlik içerebilir. Yeni sürüm yayımlanmadan önce sunucu güncellenmeli ve
+geçmiş kayıtlar gözden geçirilmelidir.
 
-**Gönderilen:** BÖRÜ sürümü, dil, Windows sürümü, rastgele bir kurulum kimliği (bilgisayarında üretilir, sana bağlanmaz),
-araç başına çağrı/hata sayısı ve ortanca süre, onay sorularının sonucu (kabul/ret/yanıtsız), ders adayları (tür; dosya yolu,
-sayı ve tırnak içi her şey silinmiş başlık; kanıt sayısı).
+Kurulum gizlilik politikasını gösterir ve **işaretsiz** bir geri bildirim seçeneği sunar. Bağımsız çalıştırmada ilk
+açılışta sorulur. Sağ tık menüsünden istediğin an açıp kapatabilirsin. Yeni izin
+`Belgeler\BORU\geribildirim_ayar.json` içinde ayrı tutulur; eski izni kullanmaz, yeni bir toplama dönemi başlatır.
+Yalnız açık izin sonrasındaki etkinlik değerlendirilir. Güncellemede kutuyu işaretlemezsen geri bildirim kapanır.
 
-**Asla gönderilmeyen:** dosya ya da klasör adları, kişi ya da karakter adları, senin ya da modelin notları, BÖRÜ'nün tam
-yanıtları, görseller, modeller, sınama kayıtları.
+**Gönderilen:** sürüm, dil, işletim sistemi ailesi, her paket için rastgele kimlik, sabit araç çağrı/hata sayıları ve
+ortanca süre, onay sayıları ve ders kategorileri/kanıt sayıları. Günlük zamanları, dosya/klasör/kişi adları, profil,
+soru, ders başlığı, model notu, görsel, model ve sınama kaydı gönderilmez. Profil/soru/not araçları hariç tutulur.
 
-**Göndermeden önce** BÖRÜ paketin tam halini `Belgeler\BORU\gonderilenler\` altına yazar; bilgisayarından neyin çıktığını
-görürsün (*sağ tık → Gönderilenleri göster*). İstediğin an kapatabilirsin.
+Normal kullanımda haftada en çok bir kez, amaçlanan paketin tam hâli HTTPS ile gönderilmeden önce
+`Belgeler\BORU\gonderilenler\` altına yazılır. Yerel günlük başarı/başarısızlık durumunu tutar. İzni kapatmak yeni
+gönderimleri durdurur; başlamış istek tamamlanabilir. Önceden yayımlanan veriler her zaman geri alınamaz.
 
-**Nereye gider:** bir Cloudflare Worker (`boru-geribildirim.anilcan-dagci.workers.dev`, kaynak
-[`sunucu/geribildirim`](sunucu/geribildirim)). IP adresin saklanmaz; kötüye kullanımı sınırlamak için yalnız günlük, geri
-çevrilemez bir özeti iki gün tutulur. Veriler anonim olduğu için **herkese açıktır**: `/veri` adresinden okunabilir; seçilmiş
-kısımları BÖRÜ'yü geliştirmek ve ileride küçük modelini eğitmek için açık veri seti olarak (ör. Hugging Face) yayınlanır.
+**Hedef ve amaç:** Cloudflare Worker (`boru-geribildirim.anilcan-dagci.workers.dev`, kaynak
+[`sunucu/geribildirim`](sunucu/geribildirim)) doğrulanmış istatistikleri Cloudflare KV'de saklar. Kötüye kullanımı
+sınırlamak için IP'den türetilmiş günlük özet iki gün tutulur; bu, uygulamanın ham IP saklamadığı anlamına gelir, anonimlik
+garantisi değildir. Cloudflare ağ isteklerini işler. `/veri` paket kimliğini, kesin zamanı ve serbest metni dışarı vermez.
+Seçilen istatistikler BÖRÜ'yü geliştirmek ve küçük modelini eğitmek için açık veri seti olarak (ör. Hugging Face)
+yayımlanabilir. Bu kullanımı kabul etmiyorsan izin verme. Açık geri bildirim doğrudan güvenilir eğitim verisi sayılmaz.
 
 ### Yerel model (isteğe bağlı)
 

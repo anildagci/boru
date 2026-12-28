@@ -72,7 +72,8 @@ yaptıysan paylaş; en güzellerini burada gösterelim.
 
 1. [Releases](https://github.com/anildagci/boru/releases) sayfasından `BORU_Kurulum_<sürüm>.exe`'yi indir ve çalıştır.
    Yönetici izni gerekmez. Yükleyici henüz imzalı değil; Windows *Bilinmeyen yayımcı* diyebilir:
-   *Ek bilgi → Yine de çalıştır*. (İmzalı yükleyici 90 günlük planda.)
+   dosyayı **yalnız** yukarıdaki resmî Releases sayfasından indir, sonra *Ek bilgi → Yine de çalıştır*. Dosyayı doğrulamak
+   için SHA-256 değerini aynı sürümdeki `SHA256SUMS.txt` ile karşılaştır. Durum: [kod imzalama politikası](CODE_SIGNING.md).
 2. BÖRÜ'yü aç. Claude Code ya da Codex kurulu ve bağlı değilse kurt bağlanmayı teklif eder (ayar dosyasını yedekler,
    yalnız `boru` girdisini yazar). O uygulamayı yeniden başlat.
 3. İstersen sağ tık > **Canlı kurt (Claude Code)…** ile canlı kurdu aç.
@@ -90,8 +91,7 @@ denemesi hedefe ulaşmadı ([`egitim/SONUCLAR.md`](egitim/SONUCLAR.md)) ve kulla
 ## Gizlilik
 
 Her şey bilgisayarında kalır: ayarlar, günlük, canlı kurt günlüğü (`kanca_gunlugu.jsonl`), dersler ve kendi maskotların
-`Belgeler\BORU` altında durur. **BÖRÜ varsayılan olarak hiçbir şey göndermez.** İlk açılışta bir kez, haftalık *anonim* bir
-kullanım özeti göndermek isteyip istemediğini sorar; göndereceği her şeyi önce `Belgeler\BORU\gonderilenler` altına yazar.
+`Belgeler\BORU` altında durur. **Geri bildirim varsayılan olarak kapalıdır.** Yeni yükleyici açık izin için işaretsiz bir seçenek sunar; bağımsız çalıştırmada ilk açılışta sorulur. Sabit kullanım istatistikleri herkese açık olabilir ve model eğitiminde kullanılabilir; paket önce `Belgeler\BORU\gonderilenler` altına yazılır.
 Ayrıntı: [PRIVACY.md](PRIVACY.md).
 
 ## Dürüst sınırlar
