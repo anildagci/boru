@@ -365,5 +365,6 @@
  "%s dosyası %s tarihindeki hâline dönsün mü?\n\n%s": "Bring %s back to how it was at %s?\n\n%s",
  "Geri getirdim: %s (%s hâli). Şimdiki hâlini de sakladım; istersen onu da geri getirebilirsin.": "Brought back: %s (as of %s). I kept its current version too, in case you want that back.",
  "Geri getiremedim (%s). Dosyaya dokunmadım.": "Couldn't bring it back (%s). I didn't touch the file.",
- "Son değişiklikler (geri getir)…": "Recent changes (bring back)…"
+ "Son değişiklikler (geri getir)…": "Recent changes (bring back)…",
+ "  — geri getirmeden önceki hâl": "  — version before a bring-back"
 }

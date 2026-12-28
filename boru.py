@@ -741,7 +741,8 @@ def pencere(shot=None, mcp=None, sinama=None):
         for k in K:
             klasor = os.path.dirname(k["yol"]).replace(ev, "~")
             klasor = klasor if len(klasor) <= 48 else "…" + klasor[-47:]
-            liste.insert("end", "%s   %s   (%s)" % (k["zaman"][5:16], os.path.basename(k["yol"]), klasor))
+            not_ = _("  — geri getirmeden önceki hâl") if k.get("arac") == "geri_getir_oncesi" else ""
+            liste.insert("end", "%s   %s%s   (%s)" % (k["zaman"][5:16], os.path.basename(k["yol"]), not_, klasor))
         if not K:
             liste.insert("end", _("Kara kutu boş. Canlı kurt açıkken Claude bir dosyayı değiştirmeden önce kopyasını burada saklarım."))
             liste.configure(state="disabled")
@@ -749,8 +750,7 @@ def pencere(shot=None, mcp=None, sinama=None):
             liste.selection_set(0)
         alt_sat = tk.Frame(cer, bg="#f6f3ec"); alt_sat.pack(fill="x")
         bilgi = tk.Label(alt_sat, text=_("Geri getirmeden önce dosyanın şimdiki hâlini de saklarım; yani bu da geri alınabilir."),
-                         bg="#f6f3ec", fg="#5b5f6a", font=("Segoe UI", 9), wraplength=420, justify="left")
-        bilgi.pack(side="left")
+                         bg="#f6f3ec", fg="#5b5f6a", font=("Segoe UI", 9), wraplength=380, justify="left")
 
         def geri_getir(sor=True):
             sec = liste.curselection()
@@ -766,7 +766,9 @@ def pencere(shot=None, mcp=None, sinama=None):
             except Exception as ex:
                 bilgi.configure(text=_("Geri getiremedim (%s). Dosyaya dokunmadım.") % ex, fg="#a33")
         ttk.Button(alt_sat, text=_("Vazgeç"), command=w.destroy).pack(side="right")
-        ttk.Button(alt_sat, text=_("Geri getir"), command=geri_getir, state="normal" if K else "disabled").pack(side="right", padx=8)
+        ttk.Button(alt_sat, text=_("Geri getir"), command=geri_getir, state="normal" if K else "disabled",
+                   width=-12).pack(side="right", padx=8)                  # eksi: en az 12, yazı uzunsa büyür
+        bilgi.pack(side="left", fill="x", expand=True, anchor="w")     # düğmelerden sonra: kalan yeri alır, düğmeleri sıkıştırmaz
         liste.bind("<Double-Button-1>", lambda e: geri_getir())
         if os.environ.get("BORU_KARAKUTU_SINA") and not getattr(sys, "frozen", False):   # sınama (yalnız kaynaktan): görüntü alır, ilkini geri getirir
             def cek():
