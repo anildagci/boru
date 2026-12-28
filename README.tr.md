@@ -42,8 +42,8 @@ Code'un ayar dosyasına (`~/.claude/settings.json`) yalnız kendi girdilerini ek
 yalnız onları siler.
 
 **Kara kutu (yeni):** canlı kurt açıkken Claude bir dosyayı yazmadan ya da düzenlemeden hemen önce kurt o dosyanın
-kopyasını `Belgeler\BORU\karakutu` altına saklar. "BÖRÜ, geri getir!" düğmesi sıradaki sürümde geliyor; şimdilik kopyalar
-yalnız saklanıyor. Komutla yapılan silmeler (ör. `rm`) henüz kopyalanmıyor.
+kopyasını `Belgeler\BORU\karakutu` altına saklar. Sağ tık > **Son değişiklikler (geri getir)…** ile dosyayı seçip eski hâline
+getirirsin (geri getirmeden önce şimdiki hâli de saklanır). Komutla yapılan silmeler (ör. `rm`) henüz kopyalanmıyor.
 
 Sesler kısıktır ve yalnız önemli anlarda çalar; sağ tık > **Sesler** ile tamamen kapatılır. Ses dosyaları
 BÖRÜ'nün kendi ürettiği serbest (CC0) seslerdir ([sesler/LISANS.md](sesler/LISANS.md)).

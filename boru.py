@@ -719,6 +719,63 @@ def pencere(shot=None, mcp=None, sinama=None):
                                     "Ne yapacağım: %s dosyasına yalnız benim girdilerimi eklerim, önce yedek alırım.") % dosya,
                          "secenekler": [_("Aç"), _("Şimdi değil")], "geri": geri, "cevap": None}
 
+    def karakutu_ac():
+        """Kara kutu: Claude'un değiştirmeden önce sakladığım dosyalar; seçileni eski hâline getirir."""
+        import karakutu
+        from tkinter import messagebox
+        if S.get("karakutu") is not None and S["karakutu"].winfo_exists():
+            S["karakutu"].destroy()
+        w = tk.Toplevel(kok); S["karakutu"] = w; w.title(_("BÖRÜ — Son değişiklikler (kara kutu)")); w.geometry("640x420")
+        w.configure(bg="#f6f3ec"); w.attributes("-topmost", True)
+        try:
+            w.iconbitmap(os.path.join(BASE, "boru.ico"))
+        except Exception:
+            pass
+        cer = tk.Frame(w, bg="#f6f3ec"); cer.pack(fill="both", expand=True, padx=16, pady=12)
+        tk.Label(cer, text=_("Claude bu dosyaları değiştirmeden hemen önce kopyalarını sakladım. Birini seç ve eski hâline getir."),
+                 bg="#f6f3ec", font=("Segoe UI", 10), wraplength=600, justify="left").pack(anchor="w")
+        K = karakutu.son_degisiklikler(40)
+        liste = tk.Listbox(cer, font=("Segoe UI", 10), activestyle="none", relief="solid", bd=1, selectbackground="#3a4a63", selectforeground="#ffffff")
+        liste.pack(fill="both", expand=True, pady=8)
+        ev = os.path.expanduser("~")
+        for k in K:
+            klasor = os.path.dirname(k["yol"]).replace(ev, "~")
+            klasor = klasor if len(klasor) <= 48 else "…" + klasor[-47:]
+            liste.insert("end", "%s   %s   (%s)" % (k["zaman"][5:16], os.path.basename(k["yol"]), klasor))
+        if not K:
+            liste.insert("end", _("Kara kutu boş. Canlı kurt açıkken Claude bir dosyayı değiştirmeden önce kopyasını burada saklarım."))
+            liste.configure(state="disabled")
+        else:
+            liste.selection_set(0)
+        alt_sat = tk.Frame(cer, bg="#f6f3ec"); alt_sat.pack(fill="x")
+        bilgi = tk.Label(alt_sat, text=_("Geri getirmeden önce dosyanın şimdiki hâlini de saklarım; yani bu da geri alınabilir."),
+                         bg="#f6f3ec", fg="#5b5f6a", font=("Segoe UI", 9), wraplength=420, justify="left")
+        bilgi.pack(side="left")
+
+        def geri_getir(sor=True):
+            sec = liste.curselection()
+            if not K or not sec:
+                return
+            k = K[sec[0]]; ad = os.path.basename(k["yol"])
+            if sor and not messagebox.askyesno(_("Geri getir"), _("%s dosyası %s tarihindeki hâline dönsün mü?\n\n%s") % (ad, k["zaman"], k["yol"]), parent=w):
+                return
+            try:
+                karakutu.geri_getir(k)
+                S["metin"] = _("Geri getirdim: %s (%s hâli). Şimdiki hâlini de sakladım; istersen onu da geri getirebilirsin.") % (ad, k["zaman"][11:16])
+                S["mod"] = "sevincli"; S["son_olay"] = time.time(); w.destroy()
+            except Exception as ex:
+                bilgi.configure(text=_("Geri getiremedim (%s). Dosyaya dokunmadım.") % ex, fg="#a33")
+        ttk.Button(alt_sat, text=_("Vazgeç"), command=w.destroy).pack(side="right")
+        ttk.Button(alt_sat, text=_("Geri getir"), command=geri_getir, state="normal" if K else "disabled").pack(side="right", padx=8)
+        liste.bind("<Double-Button-1>", lambda e: geri_getir())
+        if os.environ.get("BORU_KARAKUTU_SINA") and not getattr(sys, "frozen", False):   # sınama (yalnız kaynaktan): görüntü alır, ilkini geri getirir
+            def cek():
+                from PIL import ImageGrab
+                w.update(); x, y = w.winfo_rootx(), w.winfo_rooty()
+                ImageGrab.grab(bbox=(x, y, x + w.winfo_width(), y + w.winfo_height())).save(os.environ["BORU_KARAKUTU_SINA"])
+                geri_getir(sor=False)
+            w.after(800, cek)
+
     def dug_tik(e):
         """Basılan yer bir onay düğmesiyse yanıtlar ve True döner."""
         for hedef in cv.find_overlapping(e.x, e.y, e.x, e.y):
@@ -762,6 +819,7 @@ def pencere(shot=None, mcp=None, sinama=None):
     if not mcp:
         menu.add_command(label=_("Bağlantılar (Claude Code / Codex)"), command=lambda: baglanti_kontrol(zorla=True))
         menu.add_command(label=_("Canlı kurt (Claude Code)…"), command=canli_kurt)
+        menu.add_command(label=_("Son değişiklikler (geri getir)…"), command=karakutu_ac)
         menu.add_checkbutton(label=_("Sesler"), variable=ses_acik, command=ses_degistir)
         menu.add_command(label=_("Paneli aç"), command=panel_ac); menu.add_separator(); menu.add_command(label=_("Çıkış"), command=kok.destroy)
     else:
@@ -1069,6 +1127,8 @@ def pencere(shot=None, mcp=None, sinama=None):
         pass
     if os.environ.get("BORU_SIHIRBAZ_SINA") and not getattr(sys, "frozen", False):
         kok.after(500, maskot_sihirbazi)
+    if os.environ.get("BORU_KARAKUTU_SINA") and not getattr(sys, "frozen", False):
+        kok.after(500, karakutu_ac)
     if not mcp and (not shot or os.environ.get("BORU_EV")):     # açılışta bağlantıya bak (deneme ekran görüntüsünde yalnız sahte evle)
         kok.after(700, baglanti_kontrol)
     if shot:

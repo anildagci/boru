@@ -49,7 +49,7 @@ beklediği için tıkanırsa bir sonrakine geç ve tıkanıklığı son mesajda 
    kopyası (aynı içeriği iki kez saklamayan depo; büyük asset'lere dikkat; boyut sınırı ve eski kopyaları temizleme).
    Kurda tıklayınca son değişiklikler listesi ve *Geri getir*. Proje sahibi 17 Aralık'ta öne aldı (rakiplerden ayıran özellik).
    - ✅ 1. parça (21 Aralık): Write/Edit öncesi kopya (`karakutu.py`, aynı içerik bir kez, 64 MB/1 GB/30 gün sınırı).
-   - 2. parça: kurda tıklayınca/menüden "Son değişiklikler" penceresi ve *Geri getir* (`karakutu.son_degisiklikler`, `geri_getir` hazır).
+   - ✅ 2. parça (28 Aralık): menüden "Son değişiklikler" penceresi ve *Geri getir* (`karakutu.son_degisiklikler`, `geri_getir` hazır).
    - 3. parça: riskli komuttan (rm, git reset --hard…) önce proje klasörünün anlık kopyası (büyük asset sınırıyla).
 5. **Blender eklentisi (0.8): kurt senin işine de tepki versin.** Blender eklentisi (GPL) aynı yerel dinleyiciye
    (`127.0.0.1`, `kanca.py`) haber gönderir: render başladı → kurt uyur, bitti → uyanıp sevinir, çöktü/iptal → havlar;
@@ -150,3 +150,10 @@ Sürekli: her sürüm için 30-45 sn video senaryosu (storyboard) taslağı `doc
 - Unity'nin kendi yapay zekâ asistanında da "checkpoint" var: Unity kullanıcıları için fark, BÖRÜ'nün Claude/Codex ve Blender'ı da kapsaması olmalı.
 - Claude Code kancalarında `Notification` için `agent_needs_input` / `agent_completed` eşleştiricileri var (v2.1.198+): kurdun
   "seni bekliyor" tepkisi daha isabetli yapılabilir. Öneri olarak not edildi, sıra değişmedi.
+
+### 28 Aralık 2026: kara kutu, 2. parça (geri getir penceresi)
+- Sağ tık > "Son değişiklikler (geri getir)…": en yeni 40 kopya (saat, dosya adı, klasör). Seç > "Geri getir" > onay > dosya eski
+  hâline döner; önce şimdiki hâli saklanır. Kurt sevinip ne yaptığını söyler. Çift tıklama da çalışır. TR/EN.
+- Linux'ta sanal ekranda denendi (sınama ortamı `BORU_KARAKUTU_SINA`): liste, geri getirme ve kurdun mesajı doğru. Seçili satır
+  yazısı okunmuyordu, düzeltildi. Windows'ta denenmedi. Araştırma haftası değil (ISO 53).
+- Not: `messagebox` içe aktarması fonksiyonun içinde (SignPath dalı aynı satırı değiştiriyor; çakışmasın).

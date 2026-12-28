@@ -356,5 +356,14 @@
  "Claude %s dosyasını kurcalıyor.": "Claude is tinkering with %s.",
  "Sesler": "Sounds",
  "Sesler açık (kısık). Sağ tık > Sesler ile kapatabilirsin.": "Sounds on (quiet). Right-click > Sounds to turn them off.",
- "Sesler kapalı. Sessizce nöbet tutarım.": "Sounds off. I'll keep watch quietly."
+ "Sesler kapalı. Sessizce nöbet tutarım.": "Sounds off. I'll keep watch quietly.",
+ "BÖRÜ — Son değişiklikler (kara kutu)": "BÖRÜ — Recent changes (black box)",
+ "Claude bu dosyaları değiştirmeden hemen önce kopyalarını sakladım. Birini seç ve eski hâline getir.": "I kept copies of these files just before Claude changed them. Pick one and bring it back.",
+ "Kara kutu boş. Canlı kurt açıkken Claude bir dosyayı değiştirmeden önce kopyasını burada saklarım.": "The black box is empty. While the live wolf is on, I keep a copy here before Claude changes a file.",
+ "Geri getirmeden önce dosyanın şimdiki hâlini de saklarım; yani bu da geri alınabilir.": "Before bringing a file back I also keep its current version, so this can be undone too.",
+ "Geri getir": "Bring it back",
+ "%s dosyası %s tarihindeki hâline dönsün mü?\n\n%s": "Bring %s back to how it was at %s?\n\n%s",
+ "Geri getirdim: %s (%s hâli). Şimdiki hâlini de sakladım; istersen onu da geri getirebilirsin.": "Brought back: %s (as of %s). I kept its current version too, in case you want that back.",
+ "Geri getiremedim (%s). Dosyaya dokunmadım.": "Couldn't bring it back (%s). I didn't touch the file.",
+ "Son değişiklikler (geri getir)…": "Recent changes (bring back)…"
 }
